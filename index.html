@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samskruthi School</title>
+<meta name="theme-color" content="#7a1f2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#7a1f2b;--maroon-d:#5a1520;--gold:#f2b134;--cream:#fff8ec;--ink:#1f1a17;--mut:#6b625b;--line:#eadfce;--ok:#1b8a46;--bad:#c62828;--warn:#c77700;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,"Noto Sans Telugu",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Noto Sans Telugu",sans-serif;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{border:0;border-radius:12px;padding:11px 16px;min-height:44px;font-weight:600;background:var(--maroon);color:#fff}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.y{background:var(--gold);color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.btn.block{width:100%}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.muted{color:var(--mut);font-size:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:#f4ece0}
+.tag.ok{background:#e3f4e9;color:var(--ok)}.tag.bad{background:#fde7e7;color:var(--bad)}.tag.warn{background:#fff1dc;color:var(--warn)}
+.demo{font-size:12px;color:var(--mut);text-align:center;margin:8px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* top */
+header{background:var(--maroon);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
+header .row{flex-wrap:nowrap}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--maroon);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;flex:none}
+.brand{display:flex;gap:10px;align-items:center}
+.brand b{display:block;font:800 19px/1.1 "Baloo 2","Noto Sans Telugu",sans-serif}
+.brand small{opacity:.85;font-size:12px}
+.lang{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;color:#fff;border-radius:999px;padding:4px 10px;font-weight:600;min-height:32px}
+.lang button.on{background:var(--gold);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:6px 14px calc(90px + env(safe-area-inset-bottom))}
+/* login */
+.hero{background:var(--maroon);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 60px;text-align:center}
+.hero .logo{width:72px;height:72px;font-size:38px;margin:0 auto 10px;border-radius:20px}
+.hero h1{font-size:34px}
+.hero p{margin:4px 0 0;opacity:.9}
+.login{max-width:420px;margin:-40px auto 20px;padding:0 14px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.roles button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;min-height:64px;font-weight:600;font-size:14px}
+.roles button.on{border:2px solid var(--maroon);background:#fbeff0;color:var(--maroon)}
+.roles span{display:block;font-size:22px}
+.err{color:var(--bad);font-weight:600;font-size:14px;margin:6px 0}
+.demo-acc{font-size:13px;background:#fff8e6;border:1px dashed var(--gold);border-radius:12px;padding:10px;margin-top:10px}
+.demo-acc button{border:0;background:none;color:var(--maroon);font-weight:700;padding:2px 0;text-decoration:underline;min-height:32px}
+/* nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.bottom button{border:0;background:none;display:grid;justify-items:center;gap:2px;font-size:11px;color:var(--mut);min-width:56px;min-height:48px;font-weight:600}
+nav.bottom button span{font-size:21px}
+nav.bottom button.on{color:var(--maroon)}
+.page-h{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px}
+.page-h h2{font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat b{display:block;font:800 26px/1.1 "Baloo 2",sans-serif;color:var(--maroon)}
+.stat small{color:var(--mut);font-size:13px}
+.list .it{border-top:1px solid var(--line);padding:10px 0}
+.list .it:first-child{border-top:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;min-height:38px;font-weight:600;font-size:14px}
+.chips button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.att{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.pa{display:flex;gap:6px}
+.pa button{width:48px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800}
+.pa button.p.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.pa button.a.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.roll{width:32px;height:32px;border-radius:50%;background:#f4ece0;display:grid;place-items:center;font-weight:700;font-size:13px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.cal .h{font-weight:700;color:var(--mut);font-size:11px}
+.cal .d{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;background:#fff;border:1px solid var(--line)}
+.cal .d.P{background:#e3f4e9;border-color:#b8e1c6}.cal .d.A{background:#fde7e7;border-color:#f4bcbc}.cal .d.H{background:#fff1dc;border-color:#f6d39a}
+.cal .d.today{outline:2px solid var(--maroon)}
+.bar{height:10px;background:#f1e7d8;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;border-top:0}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:9;max-width:90%}
+.kid{display:flex;gap:10px;align-items:center}
+.kid .av{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:800 20px "Baloo 2";color:var(--maroon);flex:none}
+.copybox{white-space:pre-wrap;background:#f7f1e6;border-radius:10px;padding:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast" hidden></div>
+<script>
+{
+// ---------- school settings (change these for another school) ----------
+const SCHOOL = { name: 'Samskruthi School', te: 'సంస్కృతి స్కూల్', area: 'Nagole–Bandlaguda, Hyderabad', areaTe: 'నాగోల్–బండ్లగూడ, హైదరాబాద్', year: '2026-27', phone: '9000000000' }
+const KEY = 'samskruthi-app-v1'
+
+// ---------- words (English / Telugu) ----------
+const W = {
+  en: { login:'Login', phone:'Mobile number', pin:'PIN', principal:'Principal', teacher:'Teacher', parent:'Parent', logout:'Logout', home:'Home', notices:'Notices', calendar:'Calendar', attendance:'Attendance', fees:'Fees', homework:'Homework', marks:'Marks', students:'Students', more:'More', today:'Today', present:'Present', absent:'Absent', save:'Save', add:'Add', paid:'Paid', due:'Due', total:'Total', remind:'Reminder', welcome:'Welcome', wrong:'Wrong mobile number or PIN', demoAcc:'Demo logins (tap to fill)', cls:'Class', subject:'Subject', exam:'Exam', post:'Post', delete:'Delete', record:'Record payment', amount:'Amount', noData:'Nothing here yet', thisMonth:'This month', attPct:'Attendance', feeDue:'Fee due', newNotice:'New notice', title:'Title', details:'Details', date:'Date', event:'Event', holiday:'Holiday', examEv:'Exam', ptm:'Parent-teacher meeting', dueDate:'Due date', saved:'Saved ✓', reset:'Reset demo data', marked:'Attendance saved ✓', of:'of', child:'Child', report:'Report card', receipt:'Receipt', classTeacher:'Class teacher', addStudent:'Add student', name:'Name', parentPhone:"Parent's mobile", copied:'Copied ✓', copyMsg:'Copy WhatsApp message', upcoming:'Coming up', latestHw:'Latest homework', allPaid:'All fees paid 🎉', markAll:'All present' },
+  te: { login:'లాగిన్', phone:'మొబైల్ నంబర్', pin:'PIN', principal:'ప్రిన్సిపల్', teacher:'టీచర్', parent:'పేరెంట్', logout:'లాగౌట్', home:'హోమ్', notices:'నోటీసులు', calendar:'క్యాలెండర్', attendance:'హాజరు', fees:'ఫీజులు', homework:'హోంవర్క్', marks:'మార్కులు', students:'విద్యార్థులు', more:'మరిన్ని', today:'ఈరోజు', present:'హాజరు', absent:'గైర్హాజరు', save:'సేవ్', add:'చేర్చు', paid:'కట్టినది', due:'బాకీ', total:'మొత్తం', remind:'రిమైండర్', welcome:'స్వాగతం', wrong:'మొబైల్ నంబర్ లేదా PIN తప్పు', demoAcc:'డెమో లాగిన్లు (నొక్కితే నిండుతుంది)', cls:'తరగతి', subject:'సబ్జెక్ట్', exam:'పరీక్ష', post:'పోస్ట్', delete:'తొలగించు', record:'ఫీజు నమోదు', amount:'మొత్తం', noData:'ఇంకా ఏమీ లేవు', thisMonth:'ఈ నెల', attPct:'హాజరు', feeDue:'ఫీజు బాకీ', newNotice:'కొత్త నోటీసు', title:'శీర్షిక', details:'వివరాలు', date:'తేదీ', event:'ఈవెంట్', holiday:'సెలవు', examEv:'పరీక్ష', ptm:'పేరెంట్-టీచర్ మీటింగ్', dueDate:'చివరి తేదీ', saved:'సేవ్ అయింది ✓', reset:'డెమో డేటా రీసెట్', marked:'హాజరు సేవ్ అయింది ✓', of:'లో', child:'పిల్లలు', report:'రిపోర్ట్ కార్డ్', receipt:'రసీదు', classTeacher:'క్లాస్ టీచర్', addStudent:'విద్యార్థిని చేర్చు', name:'పేరు', parentPhone:'పేరెంట్ మొబైల్', copied:'కాపీ అయింది ✓', copyMsg:'WhatsApp మెసేజ్ కాపీ', upcoming:'రాబోయేవి', latestHw:'తాజా హోంవర్క్', allPaid:'ఫీజులు అన్నీ కట్టారు 🎉', markAll:'అందరూ హాజరు' },
+}
+const SUBJECTS = ['Telugu', 'English', 'Hindi', 'Maths', 'Science', 'Social']
+const EXAMS = ['FA-1', 'FA-2', 'SA-1', 'FA-3', 'FA-4', 'SA-2']
+
+// ---------- helpers ----------
+const $ = (s) => document.querySelector(s)
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const pad = (n) => String(n).padStart(2, '0')
+const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const TODAY = ymd(new Date())
+const addDays = (s, n) => { const d = new Date(s + 'T00:00'); d.setDate(d.getDate() + n); return ymd(d) }
+const nice = (s) => new Date(s + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+const rs = (n) => '₹' + Number(n || 0).toLocaleString('en-IN')
+const uid = () => Math.random().toString(36).slice(2, 9)
+let toastT
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true }, 2200) }
+
+// ---------- sample data (DEMO) ----------
+function seed() {
+  const teachers = [
+    { id: 't1', role: 'teacher', name: 'Lakshmi Devi', phone: '9000000002', pin: '1111', classes: [5, 6], subject: 'Telugu' },
+    { id: 't2', role: 'teacher', name: 'Ravi Kumar', phone: '9000000003', pin: '2222', classes: [7, 8], subject: 'Maths' },
+    { id: 't3', role: 'teacher', name: 'Swathi Reddy', phone: '9000000004', pin: '3333', classes: [9, 10], subject: 'Science' },
+  ]
+  const parents = [
+    { id: 'p1', role: 'parent', name: 'Srinivas Rao', phone: '9000000005', pin: '4444' },
+    { id: 'p2', role: 'parent', name: 'Padma', phone: '9000000006', pin: '5555' },
+  ]
+  const names = [['Aarav', 'p1', 5], ['Sahasra', 'p1', 8], ['Charan', 'p2', 5], ['Bhavya', null, 5], ['Karthik', null, 5], ['Divya', null, 6], ['Harsha', null, 6], ['Manasa', null, 7], ['Nikhil', null, 8], ['Pranavi', null, 8], ['Rohith', null, 9], ['Sneha', null, 10]]
+  const students = names.map(([n, p, c], i) => ({ id: 's' + (i + 1), name: n, cls: c, roll: i + 1, parentId: p, medium: i % 3 ? 'English' : 'Telugu' }))
+  const fee = { 1: 18000, 2: 18000, 3: 19000, 4: 20000, 5: 22000, 6: 24000, 7: 25000, 8: 26000, 9: 28000, 10: 30000 }
+  const terms = [['Term 1', '2026-06-15'], ['Term 2', '2026-10-15'], ['Term 3', '2027-01-15']]
+  const payments = students.map((s, i) => ({ id: uid(), studentId: s.id, amount: Math.round(fee[s.cls] / 3), date: '2026-06-12', mode: i % 2 ? 'UPI' : 'Cash', term: 'Term 1' }))
+  payments.push({ id: uid(), studentId: 's1', amount: Math.round(fee[5] / 3), date: '2026-10-10', mode: 'UPI', term: 'Term 2' })
+  const events = [
+    ['2026-08-15', 'Independence Day', 'స్వాతంత్ర్య దినోత్సవం', 'holiday'], ['2026-09-14', 'Vinayaka Chavithi', 'వినాయక చవితి', 'holiday'],
+    ['2026-09-21', 'SA-1 exams start', 'SA-1 పరీక్షలు ప్రారంభం', 'exam'], ['2026-10-02', 'Gandhi Jayanti', 'గాంధీ జయంతి', 'holiday'],
+    ['2026-10-10', 'Dasara holidays start', 'దసరా సెలవులు ప్రారంభం', 'holiday'], ['2026-11-08', 'Diwali', 'దీపావళి', 'holiday'],
+    ['2026-11-14', "Children's Day", 'బాలల దినోత్సవం', 'event'], ['2026-12-19', 'Parent-teacher meeting', 'పేరెంట్-టీచర్ మీటింగ్', 'ptm'],
+    ['2026-12-25', 'Christmas', 'క్రిస్మస్', 'holiday'], ['2027-01-12', 'Sankranti holidays start', 'సంక్రాంతి సెలవులు ప్రారంభం', 'holiday'],
+    ['2027-01-26', 'Republic Day', 'గణతంత్ర దినోత్సవం', 'holiday'], ['2027-03-10', 'SA-2 exams start', 'SA-2 పరీక్షలు ప్రారంభం', 'exam'],
+  ].map(([date, title, te, type]) => ({ id: uid(), date, title, te, type }))
+  const notices = [
+    { id: uid(), date: addDays(TODAY, -1), title: 'Sports Day on Saturday — white uniform', te: 'శనివారం స్పోర్ట్స్ డే — తెల్ల యూనిఫాం', by: 'Principal' },
+    { id: uid(), date: addDays(TODAY, -4), title: 'Term 2 fee last date: 15 October', te: 'టర్మ్ 2 ఫీజు చివరి తేదీ: అక్టోబర్ 15', by: 'Principal' },
+  ]
+  const attendance = {}
+  for (let k = 1; k <= 20; k++) {
+    const d = addDays(TODAY, -k); const wd = new Date(d + 'T00:00').getDay()
+    if (wd === 0) continue
+    attendance[d] = {}
+    students.forEach((s, i) => { attendance[d][s.id] = (i * 7 + k) % 11 === 0 ? 'A' : 'P' })
+  }
+  const homework = [
+    { id: uid(), cls: 5, subject: 'Telugu', text: 'పాఠం 4 — పదాలు 10 సార్లు రాయండి', due: addDays(TODAY, 1), by: 'Lakshmi Devi', date: TODAY },
+    { id: uid(), cls: 8, subject: 'Maths', text: 'Exercise 3.2 — sums 1 to 10', due: addDays(TODAY, 2), by: 'Ravi Kumar', date: addDays(TODAY, -1) },
+  ]
+  const marks = []
+  students.forEach((s, i) => SUBJECTS.forEach((sub, j) => marks.push({ exam: 'FA-1', studentId: s.id, subject: sub, got: 12 + ((i * 3 + j * 5) % 9), max: 20 })))
+  return {
+    users: [{ id: 'admin', role: 'admin', name: 'Principal', phone: '9000000001', pin: '1234' }, ...teachers, ...parents],
+    students, fee, terms, payments, events, notices, attendance, homework, marks,
+  }
+}
+
+let db
+try { db = JSON.parse(localStorage.getItem(KEY)) } catch { db = null }
+if (!db || !db.users) db = seed()
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* private mode */ } }
+save()
+
+let S = { lang: (() => { try { return localStorage.getItem(KEY + '-lang') || 'en' } catch { return 'en' } })(), me: null, tab: 'home', role: 'admin', err: '', cls: null, kid: null, exam: 'FA-1', subj: 'Telugu', attDate: TODAY, month: TODAY.slice(0, 7) }
+try { const id = sessionStorage.getItem(KEY + '-me') || localStorage.getItem(KEY + '-me'); S.me = db.users.find((u) => u.id === id) || null } catch { /* ignore */ }
+const t = (k) => W[S.lang][k] || W.en[k] || k
+const sName = () => (S.lang === 'te' ? SCHOOL.te : SCHOOL.name)
+
+// ---------- money + attendance maths ----------
+const feeOf = (s) => db.fee[s.cls] || 0
+const paidOf = (s) => db.payments.filter((p) => p.studentId === s.id).reduce((a, p) => a + p.amount, 0)
+function dueNow(s) {
+  // amount due by today: each term's share whose due date has passed or is within 15 days
+  const per = Math.round(feeOf(s) / db.terms.length)
+  const n = db.terms.filter(([, d]) => d <= addDays(TODAY, 15)).length
+  const due = per * n - paidOf(s)
+  return due > 5 ? due : 0
+}
+const nextTerm = () => db.terms.find(([, d]) => d >= TODAY) || db.terms[db.terms.length - 1]
+function attStats(sid, month) {
+  let p = 0, a = 0
+  for (const [d, rec] of Object.entries(db.attendance)) { if (month && !d.startsWith(month)) continue; if (rec[sid] === 'P') p++; else if (rec[sid] === 'A') a++ }
+  return { p, a, pct: p + a ? Math.round(p / (p + a) * 100) : 0 }
+}
+const holidayOn = (d) => db.events.find((e) => e.date === d && e.type === 'holiday')
+const evTitle = (e) => (S.lang === 'te' ? e.te || e.title : e.title)
+const ntTitle = (n) => (S.lang === 'te' ? n.te || n.title : n.title)
+const kidsOf = (u) => db.students.filter((s) => s.parentId === u.id)
+const clsName = (c) => (S.lang === 'te' ? c + 'వ తరగతి' : 'Class ' + c)
+
+// ---------- render ----------
+function render() {
+  document.documentElement.lang = S.lang
+  $('#app').innerHTML = S.me ? shell() : login()
+}
+function langBtns() { return `<div class="lang" role="group" aria-label="Language"><button data-lang="en" class="${S.lang === 'en' ? 'on' : ''}">EN</button><button data-lang="te" class="${S.lang === 'te' ? 'on' : ''}">తె</button></div>` }
+
+function login() {
+  const demo = db.users.filter((u) => u.role === S.role)
+  return `<div class="hero"><div style="display:flex;justify-content:flex-end">${langBtns()}</div>
+    <div class="logo">స</div><h1>${esc(sName())}</h1><p>${esc(S.lang === 'te' ? SCHOOL.areaTe : SCHOOL.area)} · ${SCHOOL.year}</p></div>
+  <div class="login"><form class="card" id="loginForm">
+    <div class="roles">${[['admin', '🏫', 'principal'], ['teacher', '👩‍🏫', 'teacher'], ['parent', '👨‍👩‍👧', 'parent']].map(([r, i, k]) => `<button type="button" data-role="${r}" class="${S.role === r ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</div>
+    <label class="f">${t('phone')}<input id="lp" inputmode="numeric" maxlength="10" autocomplete="username"></label>
+    <label class="f">${t('pin')}<input id="lpin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></label>
+    ${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}
+    <button class="btn block">${t('login')}</button>
+    <div class="demo-acc"><b>${t('demoAcc')}</b><br>${demo.map((u) => `<button type="button" data-fill="${u.id}">${esc(u.name)} · ${u.phone} · PIN ${u.pin}</button>`).join('<br>')}</div>
+  </form><p class="demo">DEMO · ${S.lang === 'te' ? 'పేర్లు, ఫీజులు, మార్కులు అన్నీ శాంపిల్' : 'names, fees and marks are sample data'}</p></div>`
+}
+
+const TABS = {
+  admin: [['home', '🏠', 'home'], ['fees', '💰', 'fees'], ['students', '👧', 'students'], ['notices', '📢', 'notices'], ['calendar', '📅', 'calendar']],
+  teacher: [['home', '🏠', 'home'], ['attendance', '✅', 'attendance'], ['homework', '📝', 'homework'], ['marks', '📊', 'marks'], ['notices', '📢', 'notices']],
+  parent: [['home', '🏠', 'home'], ['attendance', '✅', 'attendance'], ['fees', '💰', 'fees'], ['marks', '📊', 'marks'], ['calendar', '📅', 'calendar']],
+}
+function shell() {
+  const me = S.me, role = me.role
+  if (role === 'parent' && !S.kid) S.kid = kidsOf(me)[0]?.id || null
+  if (role === 'teacher' && !S.cls) S.cls = me.classes[0]
+  if (role === 'admin' && !S.cls) S.cls = 5
+  const roleLabel = role === 'admin' ? t('principal') : role === 'teacher' ? t('teacher') : t('parent')
+  const pages = { home, notices, calendar, attendance, fees, homework, marks, students }
+  return `<header><div class="row"><div class="brand"><div class="logo">స</div><div><b>${esc(sName())}</b><small>${roleLabel} · ${esc(me.name)}</small></div></div>
+    <div style="display:flex;gap:6px;align-items:center">${langBtns()}<button class="btn sm g" data-act="logout" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">${t('logout')}</button></div></div></header>
+  <main>${(pages[S.tab] || home)()}<p class="demo">DEMO · ${S.lang === 'te' ? 'శాంపిల్ డేటా' : 'sample data'}</p></main>
+  <nav class="bottom">${TABS[role].map(([id, i, k]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`
+}
+const head = (k, extra = '') => `<div class="page-h"><h2>${t(k)}</h2>${extra}</div>`
+const kidChips = () => { const ks = kidsOf(S.me); return ks.length > 1 ? `<div class="chips">${ks.map((k) => `<button data-kid="${k.id}" class="${S.kid === k.id ? 'on' : ''}">${esc(k.name)}</button>`).join('')}</div>` : '' }
+const clsChips = (list) => `<div class="chips">${list.map((c) => `<button data-cls="${c}" class="${S.cls === c ? 'on' : ''}">${clsName(c)}</button>`).join('')}</div>`
+const allCls = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+const upcoming = (n = 3) => db.events.filter((e) => e.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date)).slice(0, n)
+const evIcon = (ty) => ({ holiday: '🏖️', exam: '📝', ptm: '🤝', event: '🎉' }[ty] || '📌')
+
+// ---------- pages ----------
+function home() {
+  const me = S.me
+  if (me.role === 'admin') {
+    const todayRec = db.attendance[TODAY] || {}
+    const marked = Object.keys(todayRec).length
+    const pres = Object.values(todayRec).filter((v) => v === 'P').length
+    const collected = db.payments.reduce((a, p) => a + p.amount, 0)
+    const dueTotal = db.students.reduce((a, s) => a + dueNow(s), 0)
+    const dueKids = db.students.filter((s) => dueNow(s) > 0).length
+    return `${head('home')}<div class="stats">
+      <div class="stat"><b>${db.students.length}</b><small>${t('students')}</small></div>
+      <div class="stat"><b>${marked ? Math.round(pres / marked * 100) + '%' : '—'}</b><small>${t('today')} ${t('attendance')} (${pres}/${marked})</small></div>
+      <div class="stat"><b>${rs(collected)}</b><small>${t('fees')} ${t('paid')}</small></div>
+      <div class="stat"><b style="color:var(--bad)">${rs(dueTotal)}</b><small>${t('due')} · ${dueKids} ${t('students')}</small></div></div>
+      <div class="card"><div class="row"><h3>${t('upcoming')}</h3><button class="btn sm g" data-tab="calendar">${t('calendar')} →</button></div><div class="list">${upcoming().map((e) => `<div class="it">${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</div>`).join('')}</div></div>
+      <div class="card"><div class="row"><h3>${t('notices')}</h3><button class="btn sm g" data-tab="notices">${t('newNotice')} →</button></div><div class="list">${db.notices.slice(0, 3).map((n) => `<div class="it"><b>${esc(ntTitle(n))}</b><div class="muted">${nice(n.date)}</div></div>`).join('')}</div></div>
+      <button class="btn g block" data-act="reset">↺ ${t('reset')}</button>`
+  }
+  if (me.role === 'teacher') {
+    const done = me.classes.map((c) => { const ss = db.students.filter((s) => s.cls === c); const rec = db.attendance[TODAY] || {}; return [c, ss.length, ss.filter((s) => rec[s.id]).length] })
+    return `${head('home')}<div class="card"><h3>${t('welcome')}, ${esc(me.name)} 👋</h3><p class="muted">${t('classTeacher')}: ${me.classes.map(clsName).join(', ')} · ${esc(me.subject)}</p></div>
+      <div class="card"><h3>${t('today')} ${t('attendance')}</h3><div class="list">${done.map(([c, n, m]) => `<div class="it row"><span>${clsName(c)}</span>${m === n && n ? `<span class="tag ok">✓ ${m}/${n}</span>` : `<button class="btn sm" data-tab="attendance" data-cls="${c}">${t('attendance')} →</button>`}</div>`).join('')}</div></div>
+      ${noticeList(2)}`
+  }
+  const kid = db.students.find((s) => s.id === S.kid)
+  if (!kid) return `${head('home')}<div class="card">${t('noData')}</div>`
+  const rec = (db.attendance[TODAY] || {})[kid.id]
+  const st = attStats(kid.id, TODAY.slice(0, 7)), due = dueNow(kid)
+  const hw = db.homework.filter((h) => h.cls === kid.cls).slice(0, 3)
+  return `${head('home')}${kidChips()}<div class="card kid"><div class="av">${esc(kid.name[0])}</div><div><h3>${esc(kid.name)}</h3><div class="muted">${clsName(kid.cls)} · Roll ${kid.roll} · ${kid.medium}</div></div></div>
+    <div class="stats"><div class="stat"><b>${rec === 'P' ? '✅' : rec === 'A' ? '❌' : '—'}</b><small>${t('today')} · ${rec === 'P' ? t('present') : rec === 'A' ? t('absent') : '—'}</small></div>
+    <div class="stat"><b>${st.pct}%</b><small>${t('attPct')} · ${t('thisMonth')}</small></div>
+    <div class="stat" style="grid-column:span 2"><b style="color:${due ? 'var(--bad)' : 'var(--ok)'}">${due ? rs(due) : '✓'}</b><small>${due ? t('feeDue') + ' · ' + nextTerm()[0] + ' · ' + nice(nextTerm()[1]) : t('allPaid')}</small></div></div>
+    <div class="card"><h3>${t('latestHw')}</h3><div class="list">${hw.length ? hw.map((h) => `<div class="it"><b>${esc(h.subject)}</b> · ${esc(h.text)}<div class="muted">${t('dueDate')}: ${nice(h.due)}</div></div>`).join('') : `<div class="muted">${t('noData')}</div>`}</div></div>
+    ${noticeList(2)}
+    <div class="card"><h3>${t('upcoming')}</h3><div class="list">${upcoming().map((e) => `<div class="it">${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</div>`).join('')}</div></div>`
+}
+function noticeList(n) {
+  return `<div class="card"><h3>📢 ${t('notices')}</h3><div class="list">${db.notices.slice(0, n).map((x) => `<div class="it"><b>${esc(ntTitle(x))}</b><div class="muted">${nice(x.date)} · ${esc(x.by)}</div></div>`).join('') || `<div class="muted">${t('noData')}</div>`}</div></div>`
+}
+function notices() {
+  const admin = S.me.role === 'admin'
+  return `${head('notices')}${admin ? `<form class="card" id="noticeForm"><h3>${t('newNotice')}</h3><label class="f">${t('title')} (English)<input id="nT" required></label><label class="f">${t('title')} (తెలుగు)<input id="nTe"></label><button class="btn">${t('post')}</button></form>` : ''}
+    <div class="card list">${db.notices.map((n) => `<div class="it"><div class="row"><b>${esc(ntTitle(n))}</b>${admin ? `<button class="btn sm g" data-del-notice="${n.id}">${t('delete')}</button>` : ''}</div><div class="muted">${nice(n.date)} · ${esc(n.by)}</div></div>`).join('') || t('noData')}</div>`
+}
+function calendar() {
+  const admin = S.me.role === 'admin'
+  const [y, m] = S.month.split('-').map(Number)
+  const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate()
+  const cells = []
+  for (let i = 0; i < first.getDay(); i++) cells.push('<div></div>')
+  for (let d = 1; d <= days; d++) {
+    const ds = `${y}-${pad(m)}-${pad(d)}`, ev = db.events.find((e) => e.date === ds)
+    cells.push(`<div class="d ${ev?.type === 'holiday' ? 'H' : ''} ${ds === TODAY ? 'today' : ''}" title="${ev ? esc(evTitle(ev)) : ''}">${d}${ev && ev.type !== 'holiday' ? '•' : ''}</div>`)
+  }
+  const monthEv = db.events.filter((e) => e.date.startsWith(S.month)).sort((a, b) => a.date.localeCompare(b.date))
+  const label = first.toLocaleDateString(S.lang === 'te' ? 'te-IN' : 'en-IN', { month: 'long', year: 'numeric' })
+  return `${head('calendar')}<div class="card"><div class="row"><button class="btn sm g" data-month="-1" aria-label="Previous month">←</button><h3>${esc(label)}</h3><button class="btn sm g" data-month="1" aria-label="Next month">→</button></div>
+    <div class="cal" style="margin-top:8px">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => `<div class="h">${d}</div>`).join('')}${cells.join('')}</div></div>
+    <div class="card list">${monthEv.map((e) => `<div class="it row"><span>${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</span>${admin ? `<button class="btn sm g" data-del-ev="${e.id}">${t('delete')}</button>` : ''}</div>`).join('') || `<div class="muted">${t('noData')}</div>`}</div>
+    ${admin ? `<form class="card" id="evForm"><h3>+ ${t('event')}</h3><label class="f">${t('date')}<input id="eD" type="date" required></label><label class="f">${t('title')}<input id="eT" required></label>
+      <label class="f">Type<select id="eY"><option value="holiday">${t('holiday')}</option><option value="exam">${t('examEv')}</option><option value="ptm">${t('ptm')}</option><option value="event">${t('event')}</option></select></label><button class="btn">${t('add')}</button></form>` : ''}`
+}
+function attendance() {
+  if (S.me.role === 'parent') {
+    const kid = db.students.find((s) => s.id === S.kid); if (!kid) return ''
+    const [y, m] = S.month.split('-').map(Number), first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate()
+    const cells = []
+    for (let i = 0; i < first.getDay(); i++) cells.push('<div></div>')
+    for (let d = 1; d <= days; d++) { const ds = `${y}-${pad(m)}-${pad(d)}`; const v = (db.attendance[ds] || {})[kid.id]; cells.push(`<div class="d ${v || (holidayOn(ds) ? 'H' : '')} ${ds === TODAY ? 'today' : ''}">${d}</div>`) }
+    const st = attStats(kid.id, S.month), all = attStats(kid.id)
+    return `${head('attendance')}${kidChips()}<div class="card"><div class="row"><button class="btn sm g" data-month="-1">←</button><h3>${esc(first.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }))}</h3><button class="btn sm g" data-month="1">→</button></div>
+      <div class="cal" style="margin-top:8px">${['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d) => `<div class="h">${d}</div>`).join('')}${cells.join('')}</div>
+      <p class="muted">🟩 ${t('present')} ${st.p} · 🟥 ${t('absent')} ${st.a} · 🟧 ${t('holiday')}</p></div>
+      <div class="card"><div class="row"><b>${t('attPct')} (${SCHOOL.year})</b><b>${all.pct}%</b></div><div class="bar"><i style="width:${all.pct}%"></i></div></div>`
+  }
+  const list = S.me.role === 'teacher' ? S.me.classes : allCls
+  const ss = db.students.filter((s) => s.cls === S.cls)
+  const rec = db.attendance[S.attDate] || {}
+  return `${head('attendance', `<input type="date" id="attDate" value="${S.attDate}" max="${TODAY}" style="width:auto">`)}${clsChips(list)}
+    ${holidayOn(S.attDate) ? `<div class="card">🏖️ ${esc(evTitle(holidayOn(S.attDate)))}</div>` : ''}
+    <div class="card">${ss.length ? `<div class="row"><b>${clsName(S.cls)} · ${ss.length}</b><button class="btn sm g" data-act="allP">${t('markAll')}</button></div>
+      ${ss.map((s) => `<div class="att"><span class="roll">${s.roll}</span><span>${esc(s.name)}</span><span class="pa"><button class="p ${rec[s.id] === 'P' ? 'on' : ''}" data-att="${s.id}" data-v="P" aria-label="${t('present')} ${esc(s.name)}">P</button><button class="a ${rec[s.id] === 'A' ? 'on' : ''}" data-att="${s.id}" data-v="A" aria-label="${t('absent')} ${esc(s.name)}">A</button></span></div>`).join('')}
+      <button class="btn block" data-act="attSave" style="margin-top:10px">${t('save')}</button>` : t('noData')}</div>`
+}
+function fees() {
+  if (S.me.role === 'parent') {
+    const kid = db.students.find((s) => s.id === S.kid); if (!kid) return ''
+    const pays = db.payments.filter((p) => p.studentId === kid.id), total = feeOf(kid), paid = paidOf(kid)
+    return `${head('fees')}${kidChips()}<div class="stats"><div class="stat"><b>${rs(total)}</b><small>${t('total')} · ${clsName(kid.cls)}</small></div><div class="stat"><b style="color:var(--ok)">${rs(paid)}</b><small>${t('paid')}</small></div>
+      <div class="stat" style="grid-column:span 2"><b style="color:${dueNow(kid) ? 'var(--bad)' : 'var(--ok)'}">${dueNow(kid) ? rs(dueNow(kid)) : '✓'}</b><small>${dueNow(kid) ? t('due') + ' · ' + nice(nextTerm()[1]) : t('allPaid')}</small></div></div>
+      <div class="card"><h3>${t('dueDate')}</h3><table><tr><th>Term</th><th>${t('amount')}</th><th>${t('dueDate')}</th></tr>${db.terms.map(([n, d]) => `<tr><td>${n}</td><td>${rs(Math.round(total / db.terms.length))}</td><td>${nice(d)}</td></tr>`).join('')}</table></div>
+      <div class="card"><h3>🧾 ${t('receipt')}</h3><div class="list">${pays.map((p) => `<div class="it row"><span>${p.term} · ${nice(p.date)} · ${p.mode}</span><b>${rs(p.amount)}</b></div>`).join('') || t('noData')}</div></div>`
+  }
+  const ss = db.students.filter((s) => s.cls === S.cls)
+  return `${head('fees')}${clsChips(allCls)}<div class="card"><table><tr><th>${t('name')}</th><th>${t('paid')}</th><th>${t('due')}</th><th></th></tr>
+    ${ss.map((s) => `<tr><td>${esc(s.name)}<br><small class="muted">Roll ${s.roll}</small></td><td>${rs(paidOf(s))}</td><td>${dueNow(s) ? `<span class="tag bad">${rs(dueNow(s))}</span>` : '<span class="tag ok">✓</span>'}</td>
+    <td><button class="btn sm" data-pay="${s.id}">+ ${t('paid')}</button>${dueNow(s) ? ` <button class="btn sm g" data-remind="${s.id}">${t('remind')}</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="4">${t('noData')}</td></tr>`}</table></div>
+    <div id="feeBox"></div>`
+}
+function homework() {
+  const list = S.me.classes
+  const hw = db.homework.filter((h) => h.cls === S.cls)
+  return `${head('homework')}${clsChips(list)}<form class="card" id="hwForm"><label class="f">${t('subject')}<select id="hS">${SUBJECTS.map((x) => `<option ${x === S.me.subject ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label class="f">${t('details')}<textarea id="hT" rows="2" required></textarea></label><label class="f">${t('dueDate')}<input id="hD" type="date" value="${addDays(TODAY, 1)}" required></label><button class="btn">${t('post')}</button></form>
+    <div class="card list">${hw.map((h) => `<div class="it"><div class="row"><b>${esc(h.subject)}</b><button class="btn sm g" data-del-hw="${h.id}">${t('delete')}</button></div>${esc(h.text)}<div class="muted">${t('dueDate')}: ${nice(h.due)} · ${esc(h.by)}</div></div>`).join('') || t('noData')}</div>`
+}
+function marks() {
+  if (S.me.role === 'parent') {
+    const kid = db.students.find((s) => s.id === S.kid); if (!kid) return ''
+    const exams = EXAMS.filter((e) => db.marks.some((m) => m.exam === e && m.studentId === kid.id))
+    return `${head('report')}${kidChips()}${exams.map((e) => { const rows = db.marks.filter((m) => m.exam === e && m.studentId === kid.id); const got = rows.reduce((a, m) => a + Number(m.got), 0), max = rows.reduce((a, m) => a + m.max, 0)
+      return `<div class="card"><div class="row"><h3>${e}</h3><b>${got}/${max} · ${Math.round(got / max * 100)}%</b></div><table>${rows.map((m) => `<tr><td>${m.subject}</td><td>${m.got}/${m.max}</td><td><div class="bar"><i style="width:${m.got / m.max * 100}%"></i></div></td></tr>`).join('')}</table></div>` }).join('') || `<div class="card">${t('noData')}</div>`}`
+  }
+  const ss = db.students.filter((s) => s.cls === S.cls)
+  const get = (sid) => db.marks.find((m) => m.exam === S.exam && m.subject === S.subj && m.studentId === sid)
+  return `${head('marks')}${clsChips(S.me.classes)}<div class="chips">${EXAMS.map((e) => `<button data-exam="${e}" class="${S.exam === e ? 'on' : ''}">${e}</button>`).join('')}</div>
+    <div class="chips">${SUBJECTS.map((x) => `<button data-subj="${x}" class="${S.subj === x ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="card">${ss.map((s) => `<div class="att"><span class="roll">${s.roll}</span><span>${esc(s.name)}</span><span><input class="mk" data-mk="${s.id}" inputmode="numeric" value="${get(s.id)?.got ?? ''}" style="width:70px" aria-label="${esc(s.name)} marks"> / 20</span></div>`).join('') || t('noData')}
+    ${ss.length ? `<button class="btn block" data-act="mkSave" style="margin-top:10px">${t('save')}</button>` : ''}</div>`
+}
+function students() {
+  const ss = db.students.filter((s) => s.cls === S.cls)
+  return `${head('students')}${clsChips(allCls)}<div class="card list">${ss.map((s) => { const p = db.users.find((u) => u.id === s.parentId); const st = attStats(s.id)
+    return `<div class="it row"><span><b>${s.roll}. ${esc(s.name)}</b><br><small class="muted">${s.medium} · ${p ? '👨‍👩‍👧 ' + esc(p.name) + ' ' + p.phone : '—'}</small></span><span class="tag ${st.pct >= 75 ? 'ok' : 'warn'}">${st.pct}%</span></div>` }).join('') || t('noData')}</div>
+    <form class="card" id="stForm"><h3>${t('addStudent')} · ${clsName(S.cls)}</h3><label class="f">${t('name')}<input id="sN" required></label><label class="f">${t('parentPhone')}<input id="sP" inputmode="numeric" maxlength="10"></label>
+    <label class="f">Medium<select id="sM"><option>English</option><option>Telugu</option></select></label><button class="btn">${t('add')}</button><p class="muted">${S.lang === 'te' ? 'కొత్త పేరెంట్ అయితే PIN 0000 తో అకౌంట్ తయారవుతుంది.' : 'A new parent gets a login with PIN 0000.'}</p></form>`
+}
+
+// ---------- events ----------
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return
+  const d = b.dataset
+  if (d.lang) { S.lang = d.lang; try { localStorage.setItem(KEY + '-lang', d.lang) } catch {}; return render() }
+  if (d.role) { S.role = d.role; S.err = ''; return render() }
+  if (d.fill) { const u = db.users.find((x) => x.id === d.fill); $('#lp').value = u.phone; $('#lpin').value = u.pin; return }
+  if (d.tab) { S.tab = d.tab; if (d.cls) S.cls = Number(d.cls); render(); return window.scrollTo(0, 0) }
+  if (d.cls) { S.cls = Number(d.cls); return render() }
+  if (d.kid) { S.kid = d.kid; return render() }
+  if (d.exam) { S.exam = d.exam; return render() }
+  if (d.subj) { S.subj = d.subj; return render() }
+  if (d.month) { const [y, m] = S.month.split('-').map(Number); const n = new Date(y, m - 1 + Number(d.month), 1); S.month = `${n.getFullYear()}-${pad(n.getMonth() + 1)}`; return render() }
+  if (d.att) { const r = (db.attendance[S.attDate] ||= {}); r[d.att] = d.v; save(); return render() }
+  if (d.delNotice) { db.notices = db.notices.filter((n) => n.id !== d.delNotice); save(); return render() }
+  if (d.delEv) { db.events = db.events.filter((x) => x.id !== d.delEv); save(); return render() }
+  if (d.delHw) { db.homework = db.homework.filter((x) => x.id !== d.delHw); save(); return render() }
+  if (d.pay) {
+    const s = db.students.find((x) => x.id === d.pay)
+    $('#feeBox').innerHTML = `<form class="card" id="payForm" data-sid="${s.id}"><h3>${t('record')} · ${esc(s.name)}</h3><label class="f">${t('amount')}<input id="pA" inputmode="numeric" value="${dueNow(s) || Math.round(feeOf(s) / db.terms.length)}" required></label>
+      <label class="f">Term<select id="pT">${db.terms.map(([n]) => `<option>${n}</option>`).join('')}</select></label><label class="f">Mode<select id="pM"><option>Cash</option><option>UPI</option><option>Cheque</option></select></label><button class="btn">${t('save')}</button></form>`
+    return $('#payForm').scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+  if (d.remind) {
+    const s = db.students.find((x) => x.id === d.remind), p = db.users.find((u) => u.id === s.parentId)
+    const msg = `${SCHOOL.name}\nDear parent of ${s.name} (${clsName(s.cls)}),\nFee due: ${rs(dueNow(s))} · last date ${nice(nextTerm()[1])}.\n${SCHOOL.te}: ${s.name} ఫీజు ${rs(dueNow(s))} బాకీ ఉంది. దయచేసి ${nice(nextTerm()[1])} లోపు కట్టండి.\nThank you.`
+    $('#feeBox').innerHTML = `<div class="card"><h3>${t('remind')} · ${esc(s.name)}${p ? ' · ' + p.phone : ''}</h3><div class="copybox">${esc(msg)}</div><button class="btn y" data-copy="1" style="margin-top:8px">${t('copyMsg')}</button></div>`
+    $('#feeBox').dataset.msg = msg
+    return $('#feeBox').scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+  if (d.copy) { navigator.clipboard?.writeText($('#feeBox').dataset.msg).then(() => toast(t('copied')), () => toast('Copy failed')); return }
+  const a = d.act
+  if (a === 'logout') { S.me = null; S.tab = 'home'; S.kid = null; S.cls = null; try { localStorage.removeItem(KEY + '-me'); sessionStorage.removeItem(KEY + '-me') } catch {}; return render() }
+  if (a === 'allP') { const r = (db.attendance[S.attDate] ||= {}); db.students.filter((s) => s.cls === S.cls).forEach((s) => { r[s.id] = 'P' }); save(); return render() }
+  if (a === 'attSave') { save(); return toast(t('marked')) }
+  if (a === 'mkSave') {
+    document.querySelectorAll('.mk').forEach((inp) => {
+      const v = inp.value.trim(); const sid = inp.dataset.mk
+      db.marks = db.marks.filter((m) => !(m.exam === S.exam && m.subject === S.subj && m.studentId === sid))
+      if (v !== '') db.marks.push({ exam: S.exam, studentId: sid, subject: S.subj, got: Math.max(0, Math.min(20, Number(v) || 0)), max: 20 })
+    })
+    save(); return toast(t('saved'))
+  }
+  if (a === 'reset') { if (b.dataset.armed) { db = seed(); save(); toast(t('saved')); return render() } b.dataset.armed = '1'; b.textContent = S.lang === 'te' ? 'మళ్ళీ నొక్కండి' : 'Tap again to reset'; return }
+})
+document.addEventListener('change', (e) => { if (e.target.id === 'attDate') { S.attDate = e.target.value || TODAY; render() } })
+document.addEventListener('submit', (e) => {
+  e.preventDefault()
+  const f = e.target
+  if (f.id === 'loginForm') {
+    const ph = $('#lp').value.replace(/\D/g, ''), pin = $('#lpin').value.trim()
+    const u = db.users.find((x) => x.phone === ph && x.pin === pin && x.role === S.role)
+    if (!u) { S.err = t('wrong'); return render() }
+    S.me = u; S.err = ''; S.tab = 'home'; S.cls = null; S.kid = null
+    try { localStorage.setItem(KEY + '-me', u.id) } catch {}
+    return render()
+  }
+  if (f.id === 'noticeForm') { db.notices.unshift({ id: uid(), date: TODAY, title: $('#nT').value.trim(), te: $('#nTe').value.trim(), by: S.me.name }); save(); toast(t('saved')); return render() }
+  if (f.id === 'evForm') { db.events.push({ id: uid(), date: $('#eD').value, title: $('#eT').value.trim(), te: $('#eT').value.trim(), type: $('#eY').value }); save(); S.month = $('#eD').value.slice(0, 7); toast(t('saved')); return render() }
+  if (f.id === 'hwForm') { db.homework.unshift({ id: uid(), cls: S.cls, subject: $('#hS').value, text: $('#hT').value.trim(), due: $('#hD').value, by: S.me.name, date: TODAY }); save(); toast(t('saved')); return render() }
+  if (f.id === 'payForm') { db.payments.push({ id: uid(), studentId: f.dataset.sid, amount: Math.max(0, Number($('#pA').value) || 0), date: TODAY, mode: $('#pM').value, term: $('#pT').value }); save(); toast(t('saved')); return render() }
+  if (f.id === 'stForm') {
+    const ph = $('#sP').value.replace(/\D/g, '')
+    let p = ph ? db.users.find((u) => u.role === 'parent' && u.phone === ph) : null
+    if (ph && !p) { p = { id: 'p' + uid(), role: 'parent', name: 'Parent of ' + $('#sN').value.trim(), phone: ph, pin: '0000' }; db.users.push(p) }
+    const roll = Math.max(0, ...db.students.filter((s) => s.cls === S.cls).map((s) => s.roll)) + 1
+    db.students.push({ id: 's' + uid(), name: $('#sN').value.trim(), cls: S.cls, roll, parentId: p?.id || null, medium: $('#sM').value })
+    save(); toast(t('saved')); return render()
+  }
+})
+render()
+}
+</script>
+</body>
+</html>
