@@ -100,7 +100,7 @@ th{color:var(--mut);font-weight:600;border-top:0}
 {
 // ---------- school settings (change these for another school) ----------
 const SCHOOL = { name: 'Samskruthi The School', te: 'సంస్కృతి ది స్కూల్', area: 'Nagole–Bandlaguda, Hyderabad', areaTe: 'నాగోల్–బండ్లగూడ, హైదరాబాద్', year: '2026-27', phone: '9000000000' }
-const KEY = 'samskruthi-app-v1'
+const KEY = 'samskruthi-app-v2'
 
 // ---------- words (English / Telugu) ----------
 const W = {
@@ -126,15 +126,12 @@ function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; 
 // ---------- sample data (DEMO) ----------
 function seed() {
   const teachers = [
-    { id: 't1', role: 'teacher', name: 'Lakshmi Devi', phone: '9000000002', pin: '1111', classes: [5, 6], subject: 'Telugu' },
-    { id: 't2', role: 'teacher', name: 'Ravi Kumar', phone: '9000000003', pin: '2222', classes: [7, 8], subject: 'Maths' },
-    { id: 't3', role: 'teacher', name: 'Swathi Reddy', phone: '9000000004', pin: '3333', classes: [9, 10], subject: 'Science' },
+    { id: 't1', role: 'teacher', name: 'Lakshmi Devi', phone: '9000000002', pin: '2222', classes: [5, 6, 7, 8, 9, 10], subject: 'Telugu' },
   ]
   const parents = [
-    { id: 'p1', role: 'parent', name: 'Srinivas Rao', phone: '9000000005', pin: '4444' },
-    { id: 'p2', role: 'parent', name: 'Padma', phone: '9000000006', pin: '5555' },
+    { id: 'p1', role: 'parent', name: 'Srinivas Rao', phone: '9000000003', pin: '3333' },
   ]
-  const names = [['Aarav', 'p1', 5], ['Sahasra', 'p1', 8], ['Charan', 'p2', 5], ['Bhavya', null, 5], ['Karthik', null, 5], ['Divya', null, 6], ['Harsha', null, 6], ['Manasa', null, 7], ['Nikhil', null, 8], ['Pranavi', null, 8], ['Rohith', null, 9], ['Sneha', null, 10]]
+  const names = [['Aarav', 'p1', 5], ['Sahasra', 'p1', 8], ['Charan', null, 5], ['Bhavya', null, 5], ['Karthik', null, 5], ['Divya', null, 6], ['Harsha', null, 6], ['Manasa', null, 7], ['Nikhil', null, 8], ['Pranavi', null, 8], ['Rohith', null, 9], ['Sneha', null, 10]]
   const students = names.map(([n, p, c], i) => ({ id: 's' + (i + 1), name: n, cls: c, roll: i + 1, parentId: p, medium: i % 3 ? 'English' : 'Telugu' }))
   const fee = { 1: 18000, 2: 18000, 3: 19000, 4: 20000, 5: 22000, 6: 24000, 7: 25000, 8: 26000, 9: 28000, 10: 30000 }
   const terms = [['Term 1', '2026-06-15'], ['Term 2', '2026-10-15'], ['Term 3', '2027-01-15']]
@@ -161,12 +158,12 @@ function seed() {
   }
   const homework = [
     { id: uid(), cls: 5, subject: 'Telugu', text: 'పాఠం 4 — పదాలు 10 సార్లు రాయండి', due: addDays(TODAY, 1), by: 'Lakshmi Devi', date: TODAY },
-    { id: uid(), cls: 8, subject: 'Maths', text: 'Exercise 3.2 — sums 1 to 10', due: addDays(TODAY, 2), by: 'Ravi Kumar', date: addDays(TODAY, -1) },
+    { id: uid(), cls: 8, subject: 'Maths', text: 'Exercise 3.2 — sums 1 to 10', due: addDays(TODAY, 2), by: 'Lakshmi Devi', date: addDays(TODAY, -1) },
   ]
   const marks = []
   students.forEach((s, i) => SUBJECTS.forEach((sub, j) => marks.push({ exam: 'FA-1', studentId: s.id, subject: sub, got: 12 + ((i * 3 + j * 5) % 9), max: 20 })))
   return {
-    users: [{ id: 'admin', role: 'admin', name: 'Principal', phone: '9000000001', pin: '1234' }, ...teachers, ...parents],
+    users: [{ id: 'admin', role: 'admin', name: 'Principal', phone: '9000000001', pin: '1111' }, ...teachers, ...parents],
     students, fee, terms, payments, events, notices, attendance, homework, marks,
   }
 }
