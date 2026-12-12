@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Samskruthi School</title>
+<title>Samskruthi The School</title>
+<link rel="icon" href="logo.png">
 <meta name="theme-color" content="#7a1f2b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Telugu:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -33,7 +34,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);margin:6px 0}
 /* top */
 header{background:var(--maroon);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
 header .row{flex-wrap:nowrap}
-.logo{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--maroon);display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;flex:none}
+.logo{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .brand{display:flex;gap:10px;align-items:center}
 .brand b{display:block;font:800 19px/1.1 "Baloo 2","Noto Sans Telugu",sans-serif}
 .brand small{opacity:.85;font-size:12px}
@@ -43,7 +44,7 @@ header .row{flex-wrap:nowrap}
 main{max-width:720px;margin:0 auto;padding:6px 14px calc(90px + env(safe-area-inset-bottom))}
 /* login */
 .hero{background:var(--maroon);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 60px;text-align:center}
-.hero .logo{width:72px;height:72px;font-size:38px;margin:0 auto 10px;border-radius:20px}
+.hero .logo{width:120px;height:120px;margin:0 auto 10px;display:block}
 .hero h1{font-size:34px}
 .hero p{margin:4px 0 0;opacity:.9}
 .login{max-width:420px;margin:-40px auto 20px;padding:0 14px}
@@ -98,7 +99,7 @@ th{color:var(--mut);font-weight:600;border-top:0}
 <script>
 {
 // ---------- school settings (change these for another school) ----------
-const SCHOOL = { name: 'Samskruthi School', te: 'సంస్కృతి స్కూల్', area: 'Nagole–Bandlaguda, Hyderabad', areaTe: 'నాగోల్–బండ్లగూడ, హైదరాబాద్', year: '2026-27', phone: '9000000000' }
+const SCHOOL = { name: 'Samskruthi The School', te: 'సంస్కృతి ది స్కూల్', area: 'Nagole–Bandlaguda, Hyderabad', areaTe: 'నాగోల్–బండ్లగూడ, హైదరాబాద్', year: '2026-27', phone: '9000000000' }
 const KEY = 'samskruthi-app-v1'
 
 // ---------- words (English / Telugu) ----------
@@ -213,7 +214,7 @@ function langBtns() { return `<div class="lang" role="group" aria-label="Languag
 function login() {
   const demo = db.users.filter((u) => u.role === S.role)
   return `<div class="hero"><div style="display:flex;justify-content:flex-end">${langBtns()}</div>
-    <div class="logo">స</div><h1>${esc(sName())}</h1><p>${esc(S.lang === 'te' ? SCHOOL.areaTe : SCHOOL.area)} · ${SCHOOL.year}</p></div>
+    <img class="logo" src="logo.png" alt="Samskruthi The School logo"><h1>${esc(sName())}</h1><p>${esc(S.lang === 'te' ? SCHOOL.areaTe : SCHOOL.area)} · ${SCHOOL.year}</p></div>
   <div class="login"><form class="card" id="loginForm">
     <div class="roles">${[['admin', '🏫', 'principal'], ['teacher', '👩‍🏫', 'teacher'], ['parent', '👨‍👩‍👧', 'parent']].map(([r, i, k]) => `<button type="button" data-role="${r}" class="${S.role === r ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</div>
     <label class="f">${t('phone')}<input id="lp" inputmode="numeric" maxlength="10" autocomplete="username"></label>
@@ -236,7 +237,7 @@ function shell() {
   if (role === 'admin' && !S.cls) S.cls = 5
   const roleLabel = role === 'admin' ? t('principal') : role === 'teacher' ? t('teacher') : t('parent')
   const pages = { home, notices, calendar, attendance, fees, homework, marks, students }
-  return `<header><div class="row"><div class="brand"><div class="logo">స</div><div><b>${esc(sName())}</b><small>${roleLabel} · ${esc(me.name)}</small></div></div>
+  return `<header><div class="row"><div class="brand"><img class="logo" src="logo.png" alt="Samskruthi The School logo"><div><b>${esc(sName())}</b><small>${roleLabel} · ${esc(me.name)}</small></div></div>
     <div style="display:flex;gap:6px;align-items:center">${langBtns()}<button class="btn sm g" data-act="logout" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">${t('logout')}</button></div></div></header>
   <main>${(pages[S.tab] || home)()}<p class="demo">DEMO · ${S.lang === 'te' ? 'శాంపిల్ డేటా' : 'sample data'}</p></main>
   <nav class="bottom">${TABS[role].map(([id, i, k]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`
