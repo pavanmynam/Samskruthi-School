@@ -33,7 +33,7 @@ label.f{display:grid;gap:4px;font-size:14px;color:var(--mut);margin:6px 0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* top */
 header{background:var(--maroon);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:5}
-header .row{flex-wrap:nowrap}
+header .row{flex-wrap:nowrap}header .btn.sm{white-space:nowrap;padding:6px 10px;font-size:13px}header .row>div:last-child{flex:none}
 .logo{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 .brand{display:flex;gap:10px;align-items:center}
 .brand b{display:block;font:800 19px/1.1 "Baloo 2","Noto Sans Telugu",sans-serif}
@@ -50,7 +50,7 @@ main{max-width:720px;margin:0 auto;padding:6px 14px calc(90px + env(safe-area-in
 .login{max-width:420px;margin:-40px auto 20px;padding:0 14px}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
 .roles button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 4px;min-height:64px;font-weight:600;font-size:14px}
-.roles button.on{border:2px solid var(--maroon);background:#fbeff0;color:var(--maroon)}
+.roles button.on{border:2px solid var(--maroon);background:color-mix(in srgb,var(--maroon) 9%,#fff);color:var(--maroon)}
 .roles span{display:block;font-size:22px}
 .err{color:var(--bad);font-weight:600;font-size:14px;margin:6px 0}
 .demo-acc{font-size:13px;background:#fff8e6;border:1px dashed var(--gold);border-radius:12px;padding:10px;margin-top:10px}
@@ -91,6 +91,16 @@ th{color:var(--mut);font-weight:600;border-top:0}
 .kid{display:flex;gap:10px;align-items:center}
 .kid .av{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font:800 20px "Baloo 2";color:var(--maroon);flex:none}
 .copybox{white-space:pre-wrap;background:#f7f1e6;border-radius:10px;padding:10px;font-size:13px}
+.cust{display:block;text-align:center;font-weight:600;color:var(--maroon);padding:12px}
+/* school bus + cameras */
+.flush{padding:0;overflow:hidden}.map{display:block;width:100%;height:auto;font-family:Inter,"Noto Sans Telugu",sans-serif}
+.eta b{font:800 25px/1.2 "Baloo 2","Noto Sans Telugu",sans-serif;color:var(--maroon)}
+.busline{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;border-color:var(--gold);background:#fff8e6}.busline i{font-style:normal}.busline small{display:block}.busline .big{font-size:28px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}
+.lock{background:#eef4ef;border-color:#c5dccb;font-size:14px}
+.cams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cams.one{grid-template-columns:1fr}
+.cams button{border:0;padding:0;border-radius:12px;overflow:hidden;background:#15181a;color:#fff;text-align:left}.cams canvas{display:block;width:100%;height:auto}.cams span{display:block;padding:8px 10px;font-size:14px;font-weight:600}
+.sw{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-weight:600}.sw input{width:26px;height:26px;accent-color:var(--maroon)}
 </style>
 </head>
 <body>
@@ -104,8 +114,8 @@ const KEY = 'samskruthi-app-v2'
 
 // ---------- words (English / Telugu) ----------
 const W = {
-  en: { login:'Login', phone:'Mobile number', pin:'PIN', principal:'Principal', teacher:'Teacher', parent:'Parent', logout:'Logout', home:'Home', notices:'Notices', calendar:'Calendar', attendance:'Attendance', fees:'Fees', homework:'Homework', marks:'Marks', students:'Students', more:'More', today:'Today', present:'Present', absent:'Absent', save:'Save', add:'Add', paid:'Paid', due:'Due', total:'Total', remind:'Reminder', welcome:'Welcome', wrong:'Wrong mobile number or PIN', demoAcc:'Demo logins (tap to fill)', cls:'Class', subject:'Subject', exam:'Exam', post:'Post', delete:'Delete', record:'Record payment', amount:'Amount', noData:'Nothing here yet', thisMonth:'This month', attPct:'Attendance', feeDue:'Fee due', newNotice:'New notice', title:'Title', details:'Details', date:'Date', event:'Event', holiday:'Holiday', examEv:'Exam', ptm:'Parent-teacher meeting', dueDate:'Due date', saved:'Saved ✓', reset:'Reset demo data', marked:'Attendance saved ✓', of:'of', child:'Child', report:'Report card', receipt:'Receipt', classTeacher:'Class teacher', addStudent:'Add student', name:'Name', parentPhone:"Parent's mobile", copied:'Copied ✓', copyMsg:'Copy WhatsApp message', upcoming:'Coming up', latestHw:'Latest homework', allPaid:'All fees paid 🎉', markAll:'All present' },
-  te: { login:'లాగిన్', phone:'మొబైల్ నంబర్', pin:'PIN', principal:'ప్రిన్సిపల్', teacher:'టీచర్', parent:'పేరెంట్', logout:'లాగౌట్', home:'హోమ్', notices:'నోటీసులు', calendar:'క్యాలెండర్', attendance:'హాజరు', fees:'ఫీజులు', homework:'హోంవర్క్', marks:'మార్కులు', students:'విద్యార్థులు', more:'మరిన్ని', today:'ఈరోజు', present:'హాజరు', absent:'గైర్హాజరు', save:'సేవ్', add:'చేర్చు', paid:'కట్టినది', due:'బాకీ', total:'మొత్తం', remind:'రిమైండర్', welcome:'స్వాగతం', wrong:'మొబైల్ నంబర్ లేదా PIN తప్పు', demoAcc:'డెమో లాగిన్లు (నొక్కితే నిండుతుంది)', cls:'తరగతి', subject:'సబ్జెక్ట్', exam:'పరీక్ష', post:'పోస్ట్', delete:'తొలగించు', record:'ఫీజు నమోదు', amount:'మొత్తం', noData:'ఇంకా ఏమీ లేవు', thisMonth:'ఈ నెల', attPct:'హాజరు', feeDue:'ఫీజు బాకీ', newNotice:'కొత్త నోటీసు', title:'శీర్షిక', details:'వివరాలు', date:'తేదీ', event:'ఈవెంట్', holiday:'సెలవు', examEv:'పరీక్ష', ptm:'పేరెంట్-టీచర్ మీటింగ్', dueDate:'చివరి తేదీ', saved:'సేవ్ అయింది ✓', reset:'డెమో డేటా రీసెట్', marked:'హాజరు సేవ్ అయింది ✓', of:'లో', child:'పిల్లలు', report:'రిపోర్ట్ కార్డ్', receipt:'రసీదు', classTeacher:'క్లాస్ టీచర్', addStudent:'విద్యార్థిని చేర్చు', name:'పేరు', parentPhone:'పేరెంట్ మొబైల్', copied:'కాపీ అయింది ✓', copyMsg:'WhatsApp మెసేజ్ కాపీ', upcoming:'రాబోయేవి', latestHw:'తాజా హోంవర్క్', allPaid:'ఫీజులు అన్నీ కట్టారు 🎉', markAll:'అందరూ హాజరు' },
+  en: { login:'Login', phone:'Mobile number', pin:'PIN', principal:'Principal', teacher:'Teacher', parent:'Parent', logout:'Logout', home:'Home', notices:'Notices', calendar:'Calendar', attendance:'Attendance', fees:'Fees', homework:'Homework', marks:'Marks', students:'Students', more:'More', today:'Today', present:'Present', absent:'Absent', save:'Save', add:'Add', paid:'Paid', due:'Due', total:'Total', remind:'Reminder', welcome:'Welcome', wrong:'Wrong mobile number or PIN', demoAcc:'Demo logins (tap to fill)', cls:'Class', subject:'Subject', exam:'Exam', post:'Post', delete:'Delete', record:'Record payment', amount:'Amount', noData:'Nothing here yet', thisMonth:'This month', attPct:'Attendance', feeDue:'Fee due', newNotice:'New notice', title:'Title', details:'Details', date:'Date', event:'Event', holiday:'Holiday', examEv:'Exam', ptm:'Parent-teacher meeting', dueDate:'Due date', saved:'Saved ✓', reset:'Reset demo data', marked:'Attendance saved ✓', of:'of', child:'Child', report:'Report card', receipt:'Receipt', classTeacher:'Class teacher', addStudent:'Add student', name:'Name', parentPhone:"Parent's mobile", copied:'Copied ✓', copyMsg:'Copy WhatsApp message', upcoming:'Coming up', latestHw:'Latest homework', allPaid:'All fees paid 🎉', markAll:'All present', bus:'School bus', cams:'Cameras', morning:'Morning', evening:'Evening', replay:'Start again', callDriver:'Call driver', driver:'Driver', notComing:'Not taking the bus today', notComingOn:'School told: not taking the bus today', undo:'Undo', alerts:'Bus updates', yourStop:'Your stop', school:'School', features:'App features', onOff:'Switch on only what the school needs', camOnly:'Only the Principal can open this page. Teachers and parents never see it.', camLog:'Opened by', back:'All cameras', simBus:'Demo: the bus moves by itself, faster than real. Stops and driver are samples.', simCam:'Demo: these are sample pictures, not a real camera.', kidsOn:'children', skipToday:'not coming today', noBus:'This child does not use the school bus.' },
+  te: { login:'లాగిన్', phone:'మొబైల్ నంబర్', pin:'PIN', principal:'ప్రిన్సిపల్', teacher:'టీచర్', parent:'పేరెంట్', logout:'లాగౌట్', home:'హోమ్', notices:'నోటీసులు', calendar:'క్యాలెండర్', attendance:'హాజరు', fees:'ఫీజులు', homework:'హోంవర్క్', marks:'మార్కులు', students:'విద్యార్థులు', more:'మరిన్ని', today:'ఈరోజు', present:'హాజరు', absent:'గైర్హాజరు', save:'సేవ్', add:'చేర్చు', paid:'కట్టినది', due:'బాకీ', total:'మొత్తం', remind:'రిమైండర్', welcome:'స్వాగతం', wrong:'మొబైల్ నంబర్ లేదా PIN తప్పు', demoAcc:'డెమో లాగిన్లు (నొక్కితే నిండుతుంది)', cls:'తరగతి', subject:'సబ్జెక్ట్', exam:'పరీక్ష', post:'పోస్ట్', delete:'తొలగించు', record:'ఫీజు నమోదు', amount:'మొత్తం', noData:'ఇంకా ఏమీ లేవు', thisMonth:'ఈ నెల', attPct:'హాజరు', feeDue:'ఫీజు బాకీ', newNotice:'కొత్త నోటీసు', title:'శీర్షిక', details:'వివరాలు', date:'తేదీ', event:'ఈవెంట్', holiday:'సెలవు', examEv:'పరీక్ష', ptm:'పేరెంట్-టీచర్ మీటింగ్', dueDate:'చివరి తేదీ', saved:'సేవ్ అయింది ✓', reset:'డెమో డేటా రీసెట్', marked:'హాజరు సేవ్ అయింది ✓', of:'లో', child:'పిల్లలు', report:'రిపోర్ట్ కార్డ్', receipt:'రసీదు', classTeacher:'క్లాస్ టీచర్', addStudent:'విద్యార్థిని చేర్చు', name:'పేరు', parentPhone:'పేరెంట్ మొబైల్', copied:'కాపీ అయింది ✓', copyMsg:'WhatsApp మెసేజ్ కాపీ', upcoming:'రాబోయేవి', latestHw:'తాజా హోంవర్క్', allPaid:'ఫీజులు అన్నీ కట్టారు 🎉', markAll:'అందరూ హాజరు', bus:'స్కూల్ బస్', cams:'కెమెరాలు', morning:'ఉదయం', evening:'సాయంత్రం', replay:'మళ్ళీ మొదటి నుంచి', callDriver:'డ్రైవర్‌కి కాల్', driver:'డ్రైవర్', notComing:'ఈరోజు బస్‌లో రావడం లేదు', notComingOn:'స్కూల్‌కి చెప్పాం: ఈరోజు బస్‌లో రావడం లేదు', undo:'రద్దు', alerts:'బస్ అప్‌డేట్స్', yourStop:'మీ స్టాప్', school:'స్కూల్', features:'యాప్ ఫీచర్లు', onOff:'స్కూల్‌కి కావాల్సినవి మాత్రమే ఆన్ చేసుకోవచ్చు', camOnly:'ఈ పేజీ ప్రిన్సిపల్‌కి మాత్రమే. టీచర్లకి, పేరెంట్స్‌కి కనిపించదు.', camLog:'చూసినవారు', back:'అన్ని కెమెరాలు', simBus:'డెమో: బస్ దానంతట అదే వేగంగా కదులుతుంది. స్టాప్‌లు, డ్రైవర్ శాంపిల్.', simCam:'డెమో: ఇవి శాంపిల్ బొమ్మలు, నిజమైన కెమెరా కాదు.', kidsOn:'పిల్లలు', skipToday:'ఈరోజు రావడం లేదు', noBus:'ఈ విద్యార్థి స్కూల్ బస్ వాడటం లేదు.' },
 }
 const SUBJECTS = ['Telugu', 'English', 'Hindi', 'Maths', 'Science', 'Social']
 const EXAMS = ['FA-1', 'FA-2', 'SA-1', 'FA-3', 'FA-4', 'SA-2']
@@ -171,11 +181,19 @@ function seed() {
 let db
 try { db = JSON.parse(localStorage.getItem(KEY)) } catch { db = null }
 if (!db || !db.users) db = seed()
+// Try-out links from customize.html: ?c=<colour> &off=bus,cams &as=admin|parent|teacher. Nothing is saved.
+const TRY = new URLSearchParams(location.search)
+const tryOff = (TRY.get('off') || '').split(',')
+if (/^[0-9a-f]{6}$/i.test(TRY.get('c') || '')) { document.documentElement.style.setProperty('--maroon', '#' + TRY.get('c')); $('meta[name=theme-color]').content = '#' + TRY.get('c') }
+const fill = () => { db.features ||= { bus: true, cams: true }; db.busSkip ||= {}; db.camLog ||= [] }
+fill()
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* private mode */ } }
 save()
 
 let S = { lang: (() => { try { return localStorage.getItem(KEY + '-lang') || 'en' } catch { return 'en' } })(), me: null, tab: 'home', role: 'admin', err: '', cls: null, kid: null, exam: 'FA-1', subj: 'Telugu', attDate: TODAY, month: TODAY.slice(0, 7) }
 try { const id = sessionStorage.getItem(KEY + '-me') || localStorage.getItem(KEY + '-me'); S.me = db.users.find((u) => u.id === id) || null } catch { /* ignore */ }
+if (TRY.has('as')) { S.me = db.users.find((u) => u.role === TRY.get('as')) || null; if (TRY.get('tab')) S.tab = TRY.get('tab') }
+if (TRY.get('lang') in W) S.lang = TRY.get('lang')
 const t = (k) => W[S.lang][k] || W.en[k] || k
 const sName = () => (S.lang === 'te' ? SCHOOL.te : SCHOOL.name)
 
@@ -205,6 +223,7 @@ const clsName = (c) => (S.lang === 'te' ? c + 'వ తరగతి' : 'Class ' +
 function render() {
   document.documentElement.lang = S.lang
   $('#app').innerHTML = S.me ? shell() : login()
+  startLive()
 }
 function langBtns() { return `<div class="lang" role="group" aria-label="Language"><button data-lang="en" class="${S.lang === 'en' ? 'on' : ''}">EN</button><button data-lang="te" class="${S.lang === 'te' ? 'on' : ''}">తె</button></div>` }
 
@@ -219,25 +238,30 @@ function login() {
     ${S.err ? `<div class="err">${esc(S.err)}</div>` : ''}
     <button class="btn block">${t('login')}</button>
     <div class="demo-acc"><b>${t('demoAcc')}</b><br>${demo.map((u) => `<button type="button" data-fill="${u.id}">${esc(u.name)} · ${u.phone} · PIN ${u.pin}</button>`).join('<br>')}</div>
-  </form><p class="demo">DEMO · ${S.lang === 'te' ? 'పేర్లు, ఫీజులు, మార్కులు అన్నీ శాంపిల్' : 'names, fees and marks are sample data'}</p></div>`
+  </form><a class="cust" href="customize.html">🎨 ${S.lang === 'te' ? 'మీ స్కూల్‌కి కావాల్సినట్టు మార్చుకోండి' : 'Customise for your school'} →</a><p class="demo">DEMO · ${S.lang === 'te' ? 'పేర్లు, ఫీజులు, మార్కులు అన్నీ శాంపిల్' : 'names, fees and marks are sample data'}</p></div>`
 }
 
 const TABS = {
-  admin: [['home', '🏠', 'home'], ['fees', '💰', 'fees'], ['students', '👧', 'students'], ['notices', '📢', 'notices'], ['calendar', '📅', 'calendar']],
+  admin: [['home', '🏠', 'home'], ['bus', '🚌', 'bus'], ['cams', '📹', 'cams'], ['fees', '💰', 'fees'], ['students', '👧', 'students'], ['notices', '📢', 'notices'], ['calendar', '📅', 'calendar']],
   teacher: [['home', '🏠', 'home'], ['attendance', '✅', 'attendance'], ['homework', '📝', 'homework'], ['marks', '📊', 'marks'], ['notices', '📢', 'notices']],
-  parent: [['home', '🏠', 'home'], ['attendance', '✅', 'attendance'], ['fees', '💰', 'fees'], ['marks', '📊', 'marks'], ['calendar', '📅', 'calendar']],
+  parent: [['home', '🏠', 'home'], ['bus', '🚌', 'bus'], ['attendance', '✅', 'attendance'], ['fees', '💰', 'fees'], ['marks', '📊', 'marks'], ['calendar', '📅', 'calendar']],
 }
+// Features that the school switched off disappear. Only a role's own tabs can open (cameras: principal only).
+const tabsOf = (role) => TABS[role].filter(([id]) => isOn(id))
+const isOn = (id) => db.features[id] !== false && !tryOff.includes(id)
+const canOpen = (role, id) => tabsOf(role).some(([x]) => x === id)
 function shell() {
   const me = S.me, role = me.role
   if (role === 'parent' && !S.kid) S.kid = kidsOf(me)[0]?.id || null
   if (role === 'teacher' && !S.cls) S.cls = me.classes[0]
   if (role === 'admin' && !S.cls) S.cls = 5
   const roleLabel = role === 'admin' ? t('principal') : role === 'teacher' ? t('teacher') : t('parent')
-  const pages = { home, notices, calendar, attendance, fees, homework, marks, students }
-  return `<header><div class="row"><div class="brand"><img class="logo" src="logo.png" alt="Samskruthi The School logo"><div><b>${esc(sName())}</b><small>${roleLabel} · ${esc(me.name)}</small></div></div>
+  const pages = { home, notices, calendar, attendance, fees, homework, marks, students, bus, cams }
+  if (!canOpen(role, S.tab)) S.tab = 'home'
+  return `<header><div class="row"><div class="brand"><img class="logo" src="logo.png" alt="Samskruthi The School logo"><div><b>${esc(sName())}</b><small>${role === 'admin' ? roleLabel : roleLabel + ' · ' + esc(me.name)}</small></div></div>
     <div style="display:flex;gap:6px;align-items:center">${langBtns()}<button class="btn sm g" data-act="logout" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)">${t('logout')}</button></div></div></header>
   <main>${(pages[S.tab] || home)()}<p class="demo">DEMO · ${S.lang === 'te' ? 'శాంపిల్ డేటా' : 'sample data'}</p></main>
-  <nav class="bottom">${TABS[role].map(([id, i, k]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`
+  <nav class="bottom">${tabsOf(role).slice(0, 5).map(([id, i, k]) => `<button data-tab="${id}" class="${S.tab === id ? 'on' : ''}"><span>${i}</span>${t(k)}</button>`).join('')}</nav>`
 }
 const head = (k, extra = '') => `<div class="page-h"><h2>${t(k)}</h2>${extra}</div>`
 const kidChips = () => { const ks = kidsOf(S.me); return ks.length > 1 ? `<div class="chips">${ks.map((k) => `<button data-kid="${k.id}" class="${S.kid === k.id ? 'on' : ''}">${esc(k.name)}</button>`).join('')}</div>` : '' }
@@ -263,6 +287,7 @@ function home() {
       <div class="stat"><b style="color:var(--bad)">${rs(dueTotal)}</b><small>${t('due')} · ${dueKids} ${t('students')}</small></div></div>
       <div class="card"><div class="row"><h3>${t('upcoming')}</h3><button class="btn sm g" data-tab="calendar">${t('calendar')} →</button></div><div class="list">${upcoming().map((e) => `<div class="it">${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</div>`).join('')}</div></div>
       <div class="card"><div class="row"><h3>${t('notices')}</h3><button class="btn sm g" data-tab="notices">${t('newNotice')} →</button></div><div class="list">${db.notices.slice(0, 3).map((n) => `<div class="it"><b>${esc(ntTitle(n))}</b><div class="muted">${nice(n.date)}</div></div>`).join('')}</div></div>
+      <div class="card"><h3>⚙️ ${t('features')}</h3><p class="muted" style="margin:2px 0 6px">${t('onOff')}</p>${[['bus', '🚌'], ['cams', '📹']].map(([k, i]) => `<label class="sw"><span>${i} ${t(k)}</span><input type="checkbox" role="switch" data-feature="${k}" ${db.features[k] ? 'checked' : ''}></label>`).join('')}</div>
       <button class="btn g block" data-act="reset">↺ ${t('reset')}</button>`
   }
   if (me.role === 'teacher') {
@@ -280,9 +305,10 @@ function home() {
     <div class="stats"><div class="stat"><b>${rec === 'P' ? '✅' : rec === 'A' ? '❌' : '—'}</b><small>${t('today')} · ${rec === 'P' ? t('present') : rec === 'A' ? t('absent') : '—'}</small></div>
     <div class="stat"><b>${st.pct}%</b><small>${t('attPct')} · ${t('thisMonth')}</small></div>
     <div class="stat" style="grid-column:span 2"><b style="color:${due ? 'var(--bad)' : 'var(--ok)'}">${due ? rs(due) : '✓'}</b><small>${due ? t('feeDue') + ' · ' + nextTerm()[0] + ' · ' + nice(nextTerm()[1]) : t('allPaid')}</small></div></div>
+    ${isOn('bus') && busOf(kid) ? `<button class="card busline" data-tab="bus"><span class="big">🚌</span><span><b>${esc(busOf(kid).bus.no)} · <i data-live="status"></i></b><small class="muted">${t('yourStop')}: ${stopName(busOf(kid).bus.stops[busOf(kid).stop])}</small></span><span>→</span></button>` : ''}
     <div class="card"><h3>${t('latestHw')}</h3><div class="list">${hw.length ? hw.map((h) => `<div class="it"><b>${esc(h.subject)}</b> · ${esc(h.text)}<div class="muted">${t('dueDate')}: ${nice(h.due)}</div></div>`).join('') : `<div class="muted">${t('noData')}</div>`}</div></div>
     ${noticeList(2)}
-    <div class="card"><h3>${t('upcoming')}</h3><div class="list">${upcoming().map((e) => `<div class="it">${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</div>`).join('')}</div></div>`
+    <div class="card"><div class="row"><h3>${t('upcoming')}</h3><button class="btn sm g" data-tab="calendar">${t('calendar')} →</button></div><div class="list">${upcoming().map((e) => `<div class="it">${evIcon(e.type)} <b>${nice(e.date)}</b> · ${esc(evTitle(e))}</div>`).join('')}</div></div>`
 }
 function noticeList(n) {
   return `<div class="card"><h3>📢 ${t('notices')}</h3><div class="list">${db.notices.slice(0, n).map((x) => `<div class="it"><b>${esc(ntTitle(x))}</b><div class="muted">${nice(x.date)} · ${esc(x.by)}</div></div>`).join('') || `<div class="muted">${t('noData')}</div>`}</div></div>`
@@ -376,6 +402,170 @@ function students() {
     <label class="f">Medium<select id="sM"><option>English</option><option>Telugu</option></select></label><button class="btn">${t('add')}</button><p class="muted">${S.lang === 'te' ? 'కొత్త పేరెంట్ అయితే PIN 0000 తో అకౌంట్ తయారవుతుంది.' : 'A new parent gets a login with PIN 0000.'}</p></form>`
 }
 
+// ---------- school bus (DEMO: the position is made up; the real app takes it from the driver's phone or a GPS box) ----------
+const HOME = [310, 50] // the school on the sample map
+const BUSES = [
+  { id: 'b1', no: 'Bus 1', driver: 'Ramesh', color: '#f2b134', path: [[40, 270], [40, 210], [130, 210], [130, 130], [220, 130], [220, 50], HOME], stops: [[0, 'Anand Nagar', 'ఆనంద్ నగర్'], [2, 'Sahabhavana', 'సహభావన'], [3, 'Bandlaguda', 'బండ్లగూడ'], [4, 'Nagole X Road', 'నాగోల్ X రోడ్']] },
+  { id: 'b2', no: 'Bus 2', driver: 'Yadagiri', color: '#3f8fd6', path: [[310, 270], [310, 210], [220, 210], [220, 130], [310, 130], HOME], stops: [[0, 'Alkapuri', 'అల్కాపురి'], [2, 'Mohan Nagar', 'మోహన్ నగర్'], [4, 'Kothapet', 'కొత్తపేట']] },
+  { id: 'b3', no: 'Bus 3', driver: 'Saleem', color: '#3aa76d', path: [[40, 130], [40, 50], [130, 50], [220, 50], HOME], stops: [[0, 'Uppal', 'ఉప్పల్'], [2, 'Nagole Metro', 'నాగోల్ మెట్రో']] },
+]
+for (const b of BUSES) { // how far along the road (0 to 1) each corner and stop is
+  let sum = 0; const len = [0]
+  for (let i = 1; i < b.path.length; i++) { sum += Math.hypot(b.path[i][0] - b.path[i - 1][0], b.path[i][1] - b.path[i - 1][1]); len.push(sum) }
+  b.len = len.map((x) => x / sum); b.at = b.stops.map(([i]) => b.len[i])
+}
+const stopName = (s) => esc(S.lang === 'te' ? s[2] : s[1])
+// Sample children: brothers and sisters use the same bus and stop; every 6th child has no bus.
+function busOf(s) {
+  if (s.parentId === 'p1') return { bus: BUSES[0], stop: 2 }
+  const n = Number(String(s.id).slice(1)); if (!Number.isInteger(n) || n % 6 === 0) return null
+  const bus = BUSES[n % 3]; return { bus, stop: n % bus.stops.length }
+}
+const skipKey = (sid) => TODAY + '|' + sid
+const DRIVE = 100000, WAIT = 12000, TRIP_MIN = 30 // one trip: 100 s on the screen = 30 minutes on the road
+let bus0 = Date.now(), run = 'am'
+// Where the bus is on its trip, 0 = started, 1 = finished. It waits a little at each stop.
+function tripOf(b) {
+  const now = Date.now() - bus0 - BUSES.indexOf(b) * 7000
+  const at = run === 'am' ? b.at : b.at.map((x) => 1 - x).reverse()
+  const halt = 2500, total = DRIVE + halt * at.length
+  let ms = Math.min(Math.max(now, 0), total), p = 0, last = 0
+  for (const a of at) {
+    const d = (a - last) * DRIVE
+    if (ms <= d) return { p: p + ms / DRIVE, moving: now > 0, done: false }
+    ms -= d; p = a; last = a
+    if (ms <= halt) return { p, moving: false, done: false, stopped: true }
+    ms -= halt
+  }
+  p = Math.min(1, p + ms / DRIVE)
+  return { p, moving: p < 1, done: p >= 1 }
+}
+function pointAt(b, p) {
+  const q = run === 'am' ? p : 1 - p
+  let i = 1; while (i < b.len.length - 1 && b.len[i] < q) i++
+  const f = (q - b.len[i - 1]) / (b.len[i] - b.len[i - 1]), [x1, y1] = b.path[i - 1], [x2, y2] = b.path[i]
+  return [x1 + (x2 - x1) * f, y1 + (y2 - y1) * f]
+}
+const clock = (p) => { const m = (run === 'am' ? 7 * 60 + 30 : 16 * 60 + 15) + Math.round(p * TRIP_MIN); return `${(Math.floor(m / 60) + 11) % 12 + 1}:${pad(m % 60)} ${m < 720 ? 'AM' : 'PM'}` }
+const stopAt = (b, i) => (run === 'am' ? b.at[i] : 1 - b.at[i])
+const te = () => S.lang === 'te'
+// What a parent has been told so far. The newest is first.
+function busNews(kid) {
+  const { bus: b, stop } = busOf(kid), { p, done } = tripOf(b), my = stopAt(b, stop), n = esc(kid.name), skip = db.busSkip[skipKey(kid.id)], near = Math.max(0, my - 5 / TRIP_MIN), am = run === 'am'
+  const list = [[0, '🚌', am ? (te() ? 'బస్ బయలుదేరింది' : 'Bus has started') : (te() ? `${n} స్కూల్‌లో బస్ ఎక్కారు` : `${n} got on the bus at school`)]]
+  if (skip) return [[0, 'ℹ️', t('notComingOn')]]
+  if (near > 0) list.push([near, '🔔', te() ? 'బస్ 5 నిమిషాల్లో మీ స్టాప్‌కి వస్తుంది' : 'Bus reaches your stop in 5 minutes'])
+  list.push([my, '✅', am ? (te() ? `${n} బస్ ఎక్కారు` : `${n} got on the bus`) : (te() ? `${n} మీ స్టాప్‌లో దిగారు` : `${n} got off at your stop`)])
+  if (am) list.push([1, '🏫', te() ? `${n} స్కూల్‌కి చేరారు` : `${n} reached school`])
+  return list.filter(([x]) => (x === 1 ? done : p >= x - 1e-6)).reverse()
+}
+function busStatus(kid) {
+  const { bus: b, stop } = busOf(kid), { p, done } = tripOf(b), my = stopAt(b, stop), left = Math.ceil((my - p) * TRIP_MIN - 1e-6)
+  if (db.busSkip[skipKey(kid.id)]) return te() ? 'ఈరోజు రావడం లేదు' : 'Not coming today'
+  if (left > 0) return te() ? `${left} నిమిషాల్లో మీ స్టాప్‌కి` : `${left} min to your stop`
+  if (run === 'pm') return te() ? 'మీ స్టాప్‌లో దిగారు' : 'Got off at your stop'
+  return done ? (te() ? 'స్కూల్‌కి చేరారు' : 'Reached school') : (te() ? `${Math.ceil((1 - p) * TRIP_MIN)} నిమిషాల్లో స్కూల్‌కి` : `${Math.ceil((1 - p) * TRIP_MIN)} min to school`)
+}
+function busMap(list, myStop) {
+  const road = [40, 130, 220, 310].map((x) => `M${x} 30V290`).join('') + [50, 130, 210, 270].map((y) => `M20 ${y}H340`).join('')
+  const line = (b) => b.path.map((q) => q.join(' ')).join(' L')
+  const one = list.length === 1 ? list[0] : null
+  const label = (x, y, text, mine) => { const w = text.length * 6.4 + 12, lx = Math.min(Math.max(x - w / 2, 4), 356 - w); return `<rect x="${lx}" y="${y + 11}" width="${w}" height="17" rx="5" fill="${mine ? 'var(--maroon)' : '#fff'}" stroke="#d9cdb8"/><text x="${lx + w / 2}" y="${y + 23}" text-anchor="middle" font-size="11" font-weight="600" fill="${mine ? '#fff' : '#1f1a17'}">${text}</text>` }
+  return `<svg class="map" viewBox="0 0 360 310" role="img" aria-label="${t('bus')}"><rect width="360" height="310" fill="#eef1e6"/>
+    <rect x="52" y="62" width="66" height="56" rx="8" fill="#cfe6c4"/><circle cx="72" cy="84" r="8" fill="#9ccc8c"/><circle cx="96" cy="98" r="9" fill="#8fc27e"/><path d="M236 222q30-8 60 4v28q-32 10-60 0z" fill="#bcdcef"/>
+    ${[[142, 62, 64, 22], [142, 94, 30, 24], [178, 94, 28, 24], [232, 62, 30, 56], [268, 72, 30, 46], [52, 142, 30, 56], [88, 142, 30, 24], [88, 172, 30, 26], [142, 142, 64, 22], [142, 170, 64, 28], [232, 142, 66, 24], [232, 172, 66, 26], [52, 222, 66, 36], [142, 222, 30, 36], [178, 222, 28, 36]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#e0dccb"/>`).join('')}
+    <path d="${road}" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"/>
+    ${list.map((b) => `<path d="M${line(b)}" stroke="${b.color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none" opacity=".75"/>`).join('')}
+    ${list.map((b) => b.stops.map((s, i) => { const [x, y] = b.path[s[0]], mine = one && i === myStop; return `<circle cx="${x}" cy="${y}" r="${mine ? 8 : 5}" fill="${mine ? 'var(--maroon)' : '#fff'}" stroke="${mine ? '#fff' : b.color}" stroke-width="3"/>${one ? label(x, y, stopName(s), mine) : ''}` }).join('')).join('')}
+    <g transform="translate(310 50)"><circle r="17" fill="var(--maroon)"/><text y="6" text-anchor="middle" font-size="17">🏫</text></g>
+    ${list.map((b) => `<g data-bus="${b.id}"><rect x="-17" y="-11" width="34" height="20" rx="5" fill="${b.color}" stroke="#1f1a17" stroke-width="1.5"/><path d="M-13-7h7v7h-7zM-3-7h7v7h-7zM7-7h6v7H7z" fill="#fff"/><circle cx="-9" cy="10" r="4" fill="#1f1a17"/><circle cx="9" cy="10" r="4" fill="#1f1a17"/>${one ? '' : `<text y="-15" text-anchor="middle" font-size="11" font-weight="700" fill="#1f1a17" stroke="#fff" stroke-width="3" paint-order="stroke">${b.no}</text>`}</g>`).join('')}</svg>`
+}
+const runBtns = () => `<div class="chips"><button data-run="am" class="${run === 'am' ? 'on' : ''}">🌅 ${t('morning')}</button><button data-run="pm" class="${run === 'pm' ? 'on' : ''}">🌇 ${t('evening')}</button><button data-act="busAgain">↻ ${t('replay')}</button></div>`
+function bus() {
+  if (S.me.role === 'admin') {
+    return `${head('bus')}${runBtns()}<div class="card flush">${busMap(BUSES)}</div><p class="demo">${t('simBus')}</p>
+      ${BUSES.map((b) => { const ks = db.students.filter((s) => busOf(s)?.bus === b), off = ks.filter((s) => db.busSkip[skipKey(s.id)])
+        return `<div class="card"><div class="row"><h3><i class="dot" style="background:${b.color}"></i>${b.no}</h3><span class="tag ok" data-live="fleet-${b.id}"></span></div><div class="muted" data-live="where-${b.id}"></div><div class="muted">${t('driver')}: ${b.driver} · ${ks.length} ${t('kidsOn')}</div>${off.length ? `<div class="tag warn" style="margin-top:6px">${esc(off.map((s) => s.name).join(', '))}: ${t('skipToday')}</div>` : ''}</div>` }).join('')}`
+  }
+  const kid = db.students.find((s) => s.id === S.kid); if (!kid) return ''
+  const my = busOf(kid); if (!my) return `${head('bus')}${kidChips()}<div class="card">${t('noBus')}</div>`
+  const skip = db.busSkip[skipKey(kid.id)]
+  return `${head('bus')}${kidChips()}${runBtns()}
+    <div class="card eta" aria-live="polite"><b data-live="status"></b><div class="muted">${my.bus.no} · ${t('yourStop')}: ${stopName(my.bus.stops[my.stop])} · <span data-live="clock"></span></div></div>
+    <div class="card flush">${busMap([my.bus], my.stop)}</div><p class="demo">${t('simBus')}</p>
+    <div class="card"><h3>🔔 ${t('alerts')}</h3><div class="list" data-live="news"></div></div>
+    <div class="card"><div class="row"><span>👨‍✈️ ${t('driver')}: <b>${my.bus.driver}</b></span><button class="btn sm" data-act="callDriver">📞 ${t('callDriver')}</button></div></div>
+    ${skip ? `<div class="card row"><b>${t('notComingOn')}</b><button class="btn sm g" data-act="busSkip">${t('undo')}</button></div>` : `<button class="btn g block" data-act="busSkip">${t('notComing')}</button>`}`
+}
+
+// ---------- cameras (principal only; DEMO pictures. Real cameras need the school's own CCTV recorder) ----------
+const CAMS = [['gate', 'Main gate', 'మెయిన్ గేట్'], ['cellar', 'Cellar / parking', 'సెల్లార్ / పార్కింగ్'], ['hall', 'Corridor', 'కారిడార్'], ['ground', 'Playground', 'ప్లే గ్రౌండ్']]
+const camName = (c) => (te() ? c[2] : c[1])
+function cams() {
+  const one = CAMS.find(([id]) => id === S.cam)
+  return `${head('cams', one ? `<button class="btn sm g" data-cam="">← ${t('back')}</button>` : '')}<div class="card lock">🔒 ${t('camOnly')}</div>
+    <div class="cams ${one ? 'one' : ''}">${(one ? [one] : CAMS).map((c) => `<button data-cam="${one ? '' : c[0]}" aria-label="${camName(c)}"><canvas width="480" height="300" data-scene="${c[0]}"></canvas><span>${camName(c)}</span></button>`).join('')}</div><p class="demo">${t('simCam')}</p>
+    <div class="card"><h3>📋 ${t('camLog')}</h3><div class="list">${db.camLog.slice(0, 5).map((x) => `<div class="it row"><span>${esc(x.by)}</span><span class="muted">${esc(x.at)}</span></div>`).join('')}</div></div>`
+}
+function scene(c, id, s) {
+  const g = c.getContext('2d'), box = (f, x, y, w, h) => { g.fillStyle = f; g.fillRect(x, y, w, h) }, poly = (f, ...p) => { g.fillStyle = f; g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill() }
+  const man = (x, y, k, f) => { const w = Math.sin(s * 6 + x / 9) * 4 * k; g.strokeStyle = '#23282b'; g.lineWidth = 5 * k; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y - 22 * k); g.lineTo(x - w, y); g.moveTo(x, y - 22 * k); g.lineTo(x + w, y); g.stroke(); g.fillStyle = f; g.beginPath(); g.roundRect(x - 8 * k, y - 48 * k, 16 * k, 28 * k, 6 * k); g.fill(); g.fillStyle = '#8d6b55'; g.beginPath(); g.arc(x, y - 56 * k, 7 * k, 0, 7); g.fill() }
+  const car = (x, y, f) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y - 26, 92, 24, 8); g.fill(); g.beginPath(); g.roundRect(x + 18, y - 44, 54, 24, 9); g.fill(); box('#b9c9d0', x + 24, y - 39, 19, 13); box('#b9c9d0', x + 47, y - 39, 19, 13); g.fillStyle = '#15181a'; for (const q of [20, 72]) { g.beginPath(); g.arc(x + q, y - 2, 9, 0, 7); g.fill() } }
+  const loop = (v, n, o = 0) => ((s * v + o) % n + n) % n
+  if (id === 'gate') {
+    box('#a9bcc4', 0, 0, 480, 130); box('#8a9a8a', 0, 100, 480, 40); box('#7d7f7e', 0, 140, 480, 160); box('#c9b48d', 30, 60, 110, 100); box('#c9b48d', 340, 60, 110, 100); box('#6d2a33', 140, 48, 200, 24)
+    g.strokeStyle = '#3d4648'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { g.strokeRect(146 + i * 8, 76, 4, 84); g.strokeRect(298 + i * 8, 76, 4, 84) }
+    const x = loop(34, 700) - 140; g.fillStyle = '#e2ab35'; g.beginPath(); g.roundRect(x, 186, 130, 54, 8); g.fill(); for (let i = 0; i < 4; i++) box('#dfeaee', x + 10 + i * 29, 194, 22, 18); g.fillStyle = '#15181a'; for (const q of [28, 102]) { g.beginPath(); g.arc(x + q, 240, 11, 0, 7); g.fill() }
+    man(318, 178, .8, '#4a5a78'); man(480 - loop(22, 560), 284, 1.1, '#8d4a52')
+  } else if (id === 'cellar') {
+    box('#5b605f', 0, 0, 480, 300); box('#3d4241', 0, 0, 480, 70); poly('#757b79', [0, 300], [480, 300], [400, 130], [80, 130]); for (let i = 0; i < 3; i++) box('#e8edd8', 70 + i * 140, 34, 60, 7)
+    g.strokeStyle = '#d8d3b0'; g.lineWidth = 3; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(96 + i * 72, 134); g.lineTo(72 + i * 84, 186); g.stroke() }
+    car(88, 180, '#8c3b3b'); car(196, 180, '#d7dadb'); for (const x of [40, 400]) { box('#8f9593', x, 40, 34, 200); box('#d9b13b', x, 196, 34, 14) }
+    car(loop(40, 720) - 120, 268, '#3d5f86'); man(330, 190, .8, '#5f6d4c')
+  } else if (id === 'hall') {
+    box('#cfc6b0', 0, 0, 480, 300); poly('#e6dfcf', [0, 0], [480, 0], [300, 90], [180, 90]); poly('#9a8f7d', [0, 300], [480, 300], [300, 170], [180, 170]); box('#dfe9ec', 180, 90, 120, 80)
+    for (const [a, b] of [[20, 80], [100, 140]]) for (const m of [0, 1]) { const X = (v) => (m ? 480 - v : v), y = (v) => v * .5; poly('#74493a', [X(a), 300 - a * .72], [X(b), 300 - b * .72], [X(b), 40 + y(b) * .7], [X(a), 40 + y(a) * .7]) }
+    for (let i = 0; i < 3; i++) { const k = .35 + loop(.09, 1, i / 3) * .95; man(240 + (i - 1) * 70 * k, 165 + k * 100, k, ['#8d4a52', '#4a5a78', '#5f7d55'][i]) }
+  } else {
+    box('#a9c3cf', 0, 0, 480, 110); box('#7f9a6d', 0, 92, 480, 30); box('#b9966a', 0, 120, 480, 180); g.strokeStyle = '#efe6d2'; g.lineWidth = 3; g.strokeRect(50, 150, 380, 125); g.beginPath(); g.arc(240, 212, 32, 0, 7); g.stroke()
+    box('#d0c3a6', 330, 36, 130, 66); for (let i = 0; i < 4; i++) box('#6f8792', 342 + i * 30, 50, 18, 16)
+    const bx = 240 + Math.sin(s * .9) * 130, by = 226 + Math.sin(s * 1.7) * 22
+    for (let i = 0; i < 5; i++) man(240 + Math.sin(s * .5 + i * 1.3) * 160, 200 + i * 17, .8, ['#8d4a52', '#4a5a78'][i % 2])
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(bx, by, 6, 0, 7); g.fill()
+  }
+  g.fillStyle = 'rgba(10,20,15,.16)'; g.fillRect(0, 0, 480, 300)
+  g.font = '600 17px monospace'; g.fillStyle = '#fff'; g.shadowColor = '#000'; g.shadowBlur = 4; const d = new Date()
+  g.fillText(`${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`, 12, 24); g.textAlign = 'right'; g.fillText('DEMO', 468, 24); g.textAlign = 'left'; g.shadowBlur = 0
+}
+
+// Moves the bus and the sample camera pictures without drawing the whole page again.
+let liveT, told = ''
+function tick() {
+  const put = (k, v, html) => document.querySelectorAll(`[data-live="${k}"]`).forEach((el) => { if ((html ? el.dataset.h : el.textContent) !== v) { if (html) { el.innerHTML = v; el.dataset.h = v } else el.textContent = v } })
+  document.querySelectorAll('[data-bus]').forEach((el) => { const b = BUSES.find((x) => x.id === el.dataset.bus); el.setAttribute('transform', `translate(${pointAt(b, tripOf(b).p).map((v) => v.toFixed(1)).join(' ')})`) })
+  if (S.me?.role === 'parent' && isOn('bus')) {
+    const kid = db.students.find((s) => s.id === S.kid)
+    if (kid && busOf(kid)) {
+      const news = busNews(kid), key = [kid.id, run, bus0, news.length, S.lang].join()
+      put('status', busStatus(kid)); put('clock', clock(tripOf(busOf(kid).bus).p))
+      put('news', news.map(([p, i, x]) => `<div class="it">${i} <b>${x}</b><div class="muted">${clock(p)}</div></div>`).join(''), true)
+      if (told && told.split(',').slice(0, 3).join() === [kid.id, run, bus0].join() && Number(told.split(',')[3]) < news.length) toast(`${news[0][1]} ${news[0][2].replace(/&#39;/g, "'")}`)
+      told = key
+    }
+  }
+  if (S.me?.role === 'admin' && S.tab === 'bus') for (const b of BUSES) {
+    const { p, moving, done } = tripOf(b), next = b.stops.map((s, i) => [stopAt(b, i), s]).sort((x, y) => x[0] - y[0]).find(([x]) => x > p)
+    put('fleet-' + b.id, done ? (te() ? 'ట్రిప్ పూర్తయింది' : 'Trip finished') : moving ? (te() ? 'కదులుతోంది' : 'Moving') : (te() ? 'ఆగింది' : 'Stopped'))
+    put('where-' + b.id, done ? clock(1) : `${te() ? 'తర్వాత' : 'Next'}: ${next ? (te() ? next[1][2] : next[1][1]) : t('school')} · ${Math.max(1, Math.ceil(((next ? next[0] : 1) - p) * TRIP_MIN))} min`)
+  }
+  document.querySelectorAll('[data-scene]').forEach((c) => scene(c, c.dataset.scene, Date.now() / 1000 % 10000))
+}
+function startLive() {
+  clearInterval(liveT)
+  if (!S.me || !document.querySelector('[data-live],[data-scene]')) return
+  tick(); liveT = setInterval(() => { if (!document.hidden) tick() }, 100)
+}
+
 // ---------- events ----------
 document.addEventListener('click', (e) => {
   const b = e.target.closest('button'); if (!b) return
@@ -383,7 +573,11 @@ document.addEventListener('click', (e) => {
   if (d.lang) { S.lang = d.lang; try { localStorage.setItem(KEY + '-lang', d.lang) } catch {}; return render() }
   if (d.role) { S.role = d.role; S.err = ''; return render() }
   if (d.fill) { const u = db.users.find((x) => x.id === d.fill); $('#lp').value = u.phone; $('#lpin').value = u.pin; return }
-  if (d.tab) { S.tab = d.tab; if (d.cls) S.cls = Number(d.cls); render(); return window.scrollTo(0, 0) }
+  if (d.run) { run = d.run; bus0 = Date.now(); return render() }
+  if ('cam' in d) { S.cam = d.cam; render(); return window.scrollTo(0, 0) }
+  if (d.tab) {
+    if (d.tab === 'cams' && S.me.role === 'admin') { S.cam = ''; db.camLog.unshift({ by: S.me.name, at: new Date().toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) }); db.camLog.length = Math.min(db.camLog.length, 20); save() }
+    S.tab = d.tab; if (d.cls) S.cls = Number(d.cls); render(); return window.scrollTo(0, 0) }
   if (d.cls) { S.cls = Number(d.cls); return render() }
   if (d.kid) { S.kid = d.kid; return render() }
   if (d.exam) { S.exam = d.exam; return render() }
@@ -408,6 +602,9 @@ document.addEventListener('click', (e) => {
   }
   if (d.copy) { navigator.clipboard?.writeText($('#feeBox').dataset.msg).then(() => toast(t('copied')), () => toast('Copy failed')); return }
   const a = d.act
+  if (a === 'busAgain') { bus0 = Date.now(); return render() }
+  if (a === 'callDriver') return toast(te() ? 'డెమో: నిజమైన యాప్‌లో డ్రైవర్‌కి కాల్ వెళ్తుంది' : 'Demo: the real app calls the driver')
+  if (a === 'busSkip') { const k = skipKey(S.kid); if (db.busSkip[k]) delete db.busSkip[k]; else db.busSkip[k] = true; save(); toast(t('saved')); return render() }
   if (a === 'logout') { S.me = null; S.tab = 'home'; S.kid = null; S.cls = null; try { localStorage.removeItem(KEY + '-me'); sessionStorage.removeItem(KEY + '-me') } catch {}; return render() }
   if (a === 'allP') { const r = (db.attendance[S.attDate] ||= {}); db.students.filter((s) => s.cls === S.cls).forEach((s) => { r[s.id] = 'P' }); save(); return render() }
   if (a === 'attSave') { save(); return toast(t('marked')) }
@@ -419,9 +616,9 @@ document.addEventListener('click', (e) => {
     })
     save(); return toast(t('saved'))
   }
-  if (a === 'reset') { if (b.dataset.armed) { db = seed(); save(); toast(t('saved')); return render() } b.dataset.armed = '1'; b.textContent = S.lang === 'te' ? 'మళ్ళీ నొక్కండి' : 'Tap again to reset'; return }
+  if (a === 'reset') { if (b.dataset.armed) { db = seed(); fill(); save(); toast(t('saved')); return render() } b.dataset.armed = '1'; b.textContent = S.lang === 'te' ? 'మళ్ళీ నొక్కండి' : 'Tap again to reset'; return }
 })
-document.addEventListener('change', (e) => { if (e.target.id === 'attDate') { S.attDate = e.target.value || TODAY; render() } })
+document.addEventListener('change', (e) => { if (e.target.dataset.feature) { db.features[e.target.dataset.feature] = e.target.checked; save(); const y = scrollY; render(); scrollTo(0, y); return } if (e.target.id === 'attDate') { S.attDate = e.target.value || TODAY; render() } })
 document.addEventListener('submit', (e) => {
   e.preventDefault()
   const f = e.target
@@ -429,7 +626,7 @@ document.addEventListener('submit', (e) => {
     const ph = $('#lp').value.replace(/\D/g, ''), pin = $('#lpin').value.trim()
     const u = db.users.find((x) => x.phone === ph && x.pin === pin && x.role === S.role)
     if (!u) { S.err = t('wrong'); return render() }
-    S.me = u; S.err = ''; S.tab = 'home'; S.cls = null; S.kid = null
+    S.me = u; bus0 = Date.now(); run = 'am'; S.err = ''; S.tab = 'home'; S.cls = null; S.kid = null
     try { localStorage.setItem(KEY + '-me', u.id) } catch {}
     return render()
   }
